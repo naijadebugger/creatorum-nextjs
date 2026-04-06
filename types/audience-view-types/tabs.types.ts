@@ -1,0 +1,1 @@
+// Tab-related types (activeTab, TabLinks props)
