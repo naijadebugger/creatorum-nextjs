@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { gadgetsAndThingsLinks } from '../../../../data/audience-view/gadgets-and-things'
+import { gadgetsAndThingsLinks } from '@/features/audience/data/gadgets-and-things';
 import { X } from 'lucide-react';
 
 function LinksTab() {

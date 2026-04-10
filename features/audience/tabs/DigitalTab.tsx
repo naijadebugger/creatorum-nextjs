@@ -40,13 +40,14 @@
 
 import React from 'react'
 import { useState, useEffect } from 'react'
-import { gadgetsAndThingsDigital } from '../../../../data/audience-view/gadgets-and-things'
+// import { gadgetsAndThingsDigital } from '@/features/audience/data/gadgets-and-things';
+import { gadgetsAndThingsDigital } from '@/features/audience/data/gadgets-and-things';
 import DigitalCard from '../cards/digital/DigitalCard'
 import TabLinks from '../layout/TabLinks';
 import ProfileSection from '../../../components/ui/ProfileSection';
 import Header from '../layout/Header';
 import SearchBar from '../../../components/ui/audience/SearchBar';
-import { type GadgetsAndThingsDigitalAlias } from '../../../types/audience-view-types/digital.types';
+import { type GadgetsAndThingsDigitalAlias } from '../../../types/audience-types/digital.types';
 
 function DigitalTab() {
     // interface ActiveTab {

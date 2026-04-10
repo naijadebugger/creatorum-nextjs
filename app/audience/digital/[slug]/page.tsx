@@ -1,4 +1,4 @@
-// import DigitalDetails from "../../features/audience-view/cards/digital/DigitalDetails.js";
+// import DigitalDetails from "../../features/audience/cards/digital/DigitalDetails.js";
 
 // export default function DigitalDetailsPage(){
 //     return (

@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import OrderSuccessView from '../../../components/ui/audience/OrderSuccessView'
 import OrderPending from '../../../components/ui/audience/OrderPending'
 import { useCheckout } from '../../../hooks/useCheckout'
-import { useCartStore } from '../../../store/audience-view/useCartStore'
+import { useCartStore } from '../../../store/audience/useCartStore'
 
 function Checkout() {
 

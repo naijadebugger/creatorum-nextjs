@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { useState, useEffect } from 'react'
 import DigitalTab from '../../features/audience/tabs/DigitalTab'
@@ -11,8 +13,8 @@ import TabLinks from '../../features/audience/layout/TabLinks'
 import SearchBar from '../../components/ui/audience/SearchBar'
 import ShareModal from '../../components/modals/ShareModal'
 import UserProfileCard from '../../components/ui/UserProfileCard'
-import { useTabStore } from '../../store/audience-view/useTabStore'
-// import { gadgetsAndThingsProducts } from '../../data/audience-view/gadgets-and-things'
+import { useTabStore } from '../../store/audience/useTabStore'
+// import { gadgetsAndThingsProducts } from '../../data/audience/gadgets-and-things'
 
 function AudienceView() {
     // const { activeTab,setActiveTab } = useAudienceTab();

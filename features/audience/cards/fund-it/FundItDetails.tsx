@@ -1,11 +1,20 @@
-import { useParams } from 'react-router-dom'
-import { gadgetsAndThingsDigital, gadgetsAndThingsFundIt } from '../../../../../data/audience-view/gadgets-and-things';
-import { type GadgetsAndThingsFundItAlias } from '../../../../types/audience-view-types/fundIt.types';
-import Header from '../../../../components/ui/AppHeader'
+'use client'
+
+// import { useParams } from 'react-router-dom'
+import { useParams } from 'next/navigation';
+// import { gadgetsAndThingsFundIt } from '../../../../../data/audience/gadgets-and-things';
+// import { gadgetsAndThingsDigital, gadgetsAndThingsFundIt } from '../../../../../data/audience/gadgets-and-things';
+import { gadgetsAndThingsFundIt } from '@/features/audience/data/gadgets-and-things';
+// import { type GadgetsAndThingsFundItAlias } from '../../../../types/audience-types/fundIt.types';
+import { type GadgetsAndThingsFundItAlias } from '@/types/audience-types/fundIt.types';
+// import Header from '../../../../components/ui/AppHeader'
 import { useState } from 'react';
-import Button from '../../../../components/ui/audience/Button';
-import FundItCard from './FundItCard';
-import QuantitySelector from '../../../../components/ui/audience/QuantitySelector';
+// import Button from '../../../../components/ui/audience/Button';
+import Button from '@/components/ui/audience/Button';
+// import FundItCard from './FundItCard';
+import FundItCard from '@/features/audience/cards/fund-it/FundItCard';
+// import QuantitySelector from '../../../../components/ui/audience/QuantitySelector';
+import QuantitySelector from '@/components/ui/audience/QuantitySelector';
 
 function FundItDetails() {
   let params = useParams();

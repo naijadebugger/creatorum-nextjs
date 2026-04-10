@@ -1,6 +1,8 @@
 import React from 'react'
-import { Link } from 'react-router-dom';
-import { type GadgetsAndThingsProductsAlias } from '../../../../types/audience-view-types/products.types';
+// import { Link } from 'react-router-dom';
+import Link from 'next/link';
+// import { type GadgetsAndThingsProductsAlias } from 'types/audience-view-types/products.types';
+import { type GadgetsAndThingsProductsAlias } from '@/types/audience-types/products.types';
 
 // interface ProductsCardProps {
 //   slug: string;
@@ -22,7 +24,7 @@ function ProductsCard({ slug, title, images, price }: GadgetsAndThingsProductsAl
   const cardBtnStyling = 'bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap';
 
   return (
-    <Link to={`/audience-view/gadgets-and-things/products/${slug}`} className="block h-full">
+    <Link href={`/audience/products/${slug}`} className="block h-full">
     <div className="bg-white flex flex-col justify-center p-2 rounded-lg border  border-gray-200 shadow-sm">
       <div className='bg-gray-100 h-24 rounded-md mb-2 flex items-center justify-center'>
         <img src={images[0]} alt={title} className='w-full h-full object-cover' /> 

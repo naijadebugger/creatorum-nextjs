@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -23,4 +23,24 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+@import "tailwindcss";
+
+/* Force Tailwind to scan these specific directories */
+@source "../components";
+@source "../features";
+@source "../app";
+
+@theme {
+  /* v4 doesn't have px-15 or h-100 by default. Add them here: */
+  --spacing-15: 3.75rem;
+  --spacing-35: 8.75rem;
+  --spacing-75: 18.75rem;
+  --spacing-85: 21.25rem;
+  --spacing-100: 25rem;
+  
+  /* Add your brand colors so the classes work */
+  --color-brand-green: #38E5A6;
+  --color-dark-green: #1A4C3A;
 }

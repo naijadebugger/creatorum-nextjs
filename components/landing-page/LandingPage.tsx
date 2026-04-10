@@ -156,7 +156,7 @@ function LandingPage() {
                             src='/assets/landing-page/overview.png'
                             alt='Overview'
                             className='w-full'
-                            width={140} // Now TS and the Browser are happy
+                            width={140}
                             height={300}
                         />
                     </figure>
@@ -166,7 +166,7 @@ function LandingPage() {
                             src='/assets/landing-page/weekly-magazine-signup.png'
                             alt='WeeklyMagazineSignup'
                             className='w-full'
-                            width={140} // Now TS and the Browser are happy
+                            width={140}
                             height={300}
                         />
                     </figure>
@@ -176,7 +176,7 @@ function LandingPage() {
                             src='/assets/landing-page/your-content-performance.png'
                             alt='YourContentPerformance'
                             className='w-full'
-                            width={140} // Now TS and the Browser are happy
+                            width={140}
                             height={300}
                         />
                     </figure>

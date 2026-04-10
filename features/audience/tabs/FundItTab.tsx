@@ -1,6 +1,6 @@
 import React from 'react'
-import { type GadgetsAndThingsFundItAlias } from '../../../types/audience-view-types/fundIt.types'
-import { gadgetsAndThingsFundIt } from '../../../../data/audience-view/gadgets-and-things'
+import { type GadgetsAndThingsFundItAlias } from '../../../types/audience-types/fundIt.types'
+import { gadgetsAndThingsFundIt } from '@/features/audience/data/gadgets-and-things';
 import FundItCard from '../cards/fund-it/FundItCard';
 
 

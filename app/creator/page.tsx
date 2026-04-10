@@ -2,7 +2,7 @@
 
 import React from 'react'
 // import { Outlet } from 'react-router-dom'
-import { useCreatorStore } from '../../store/creator-view/useCreatorStore'
+import { useCreatorStore } from '../../store/creator/useCreatorStore'
 // import { useCreatorViewTab } from '../../context/creator-view-context/CreatorViewTabContext'
 
 function CreatorView() {

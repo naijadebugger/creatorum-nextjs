@@ -1,11 +1,13 @@
-import { useState } from 'react'
-import { useParams, Link } from "react-router-dom";
-import { gadgetsAndThingsProducts } from '../../../../../data/audience-view/gadgets-and-things';
+'use client'
 
-import ShareModal from '../../../../components/modals/ShareModal';
-import QuantitySelector from '../../../../components/ui/audience/QuantitySelector';
-import { useCartStore } from '../../../../store/audience-view/useCartStore';
-import ShareButton from '../../../../components/ui/audience/ShareButton';
+import { useState } from 'react'
+import { useParams } from "next/navigation";
+import { gadgetsAndThingsProducts } from '@/features/audience/data/gadgets-and-things';
+
+import ShareModal from '@/components/modals/ShareModal';
+import QuantitySelector from '@/components/ui/audience/QuantitySelector';
+import { useCartStore } from '@/store/audience/useCartStore';
+import ShareButton from '@/components/ui/audience/ShareButton';
 
 function ProductsDetails() {
   let params = useParams()  

@@ -1,6 +1,6 @@
   import React from 'react'
-  import { gadgetsAndThingsProducts } from '../../../../data/audience-view/gadgets-and-things'
-  import {type GadgetsAndThingsProductsAlias } from '../../../types/audience-view-types/index'
+  import { gadgetsAndThingsProducts } from '@/features/audience/data/gadgets-and-things';
+  import {type GadgetsAndThingsProductsAlias } from '../../../types/audience-types/index'
   import ProductsCard from '../cards/products/ProductsCard'
   // import { type GadgetsAndThingsProductsAlias } from '../../types/products.types'
 

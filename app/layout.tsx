@@ -68,18 +68,23 @@
 
 
 // app/layout.tsx
+import "./globals.css"; // MUST be at the very top
 import Footer from "@/components/ui/Footer";
 import AppHeader from "@/components/ui/AppHeader";
+// import Provider from "@/components/provider/QueryProvider";
+import QueryProvider from "@/components/providers/QueryProvider";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <div className="flex w-full flex-col min-h-screen">
+        <QueryProvider>
+          <div className="flex w-full flex-col min-h-screen">
           <AppHeader /> 
           <main className="grow">{children}</main>
           <Footer />
-        </div>
+          </div>
+        </QueryProvider>
       </body>
     </html>
   );

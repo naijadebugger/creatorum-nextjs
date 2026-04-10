@@ -1,7 +1,7 @@
 import React from 'react'
 // import { Link } from 'react-router-dom'
 import Link from 'next/link';
-import { type GadgetsAndThingsDigitalAlias } from '../../../../types/audience-view-types/index';
+import { type GadgetsAndThingsDigitalAlias } from '../../../../types/audience-types/index';
 
 // interface DigitalCardProps {
 //   slug: string;
@@ -99,7 +99,8 @@ function DigitalCard({ slug, title, subtitle, image, price, btnText, action }: G
 
   return (
     // <Link to={`/gadgets-and-things/${slug}`} className="block h-full">
-    <Link href={`/audience-view/gadgets-and-things/digital/${slug}`} className="block h-full">
+    <Link href={`/audience/digital/${slug}`} className="block h-full">
+      {/* http://localhost:3000/audience/fund-it/help-save-sheep */}
 
       {renderCardContent()}
     </Link>

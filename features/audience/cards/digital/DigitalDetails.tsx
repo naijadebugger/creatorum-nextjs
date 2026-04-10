@@ -1,49 +1,82 @@
-import React from 'react'
-// import { useParams } from "react-router-dom";
+'use client'
+
 import { useParams } from "next/navigation";
-// import { gadgetsAndThingsDigital } from '../../../../../data/audience-view/gadgets-and-things';
-// import { gadgetsAndThingsDigital } from '../../data/gadgets-and-things';
+import { useQuery } from "@tanstack/react-query";
+import { ProductService } from "../../services/productService";
 import { gadgetsAndThingsDigital } from '@/features/audience/data/gadgets-and-things';
-import { type GadgetsAndThingsDigitalAlias } from '@/types/audience-view-types';
+import { type GadgetsAndThingsDigitalAlias } from '@/types/audience-types';
 import Form from '@/components/ui/audience/Form';
+import Image from 'next/image';
 
 function DigitalDetails() {
 
     let params = useParams();
-    // In Next.js, dynamic route params are strings. Ensure we match the slug.
     const slug = params?.slug as string;
 
-    let productDetails = (gadgetsAndThingsDigital as GadgetsAndThingsDigitalAlias[]).find(item => item.slug === slug);
-    console.log("DigitalDetails", productDetails)
+    // Fetch the specific product via Service   
+    const { data: product, isLoading, error } = useQuery({
+        queryKey: ['product', slug],
+        queryFn: () => ProductService.getProductBySlug(slug),
+    });
 
-    // const closeWaitList = (): void => setIsJoinWaitListActive(false);
+    // Fetch "More from this creator" via Service
+    const { data: allProducts } = useQuery({
+        queryKey: ['all-products'],
+        queryFn: () => ProductService.getAllProducts(),
+    });
+
+
+    if (isLoading) return <div className="p-4 animate-pulse">Loading Product...</div>;
+    if (error || !product) return <div className="p-4">Product not found.</div>;
+
+    // let productDetails = (gadgetsAndThingsDigital as GadgetsAndThingsDigitalAlias[]).find(item => item.slug === slug);
+    // console.log("DigitalDetails", productDetails)
+
   return (
     <div className='p-4'>
         <div>
 
-            <img src={productDetails?.image} alt=""  className='size-full'/>
-            {/* <p>{productDetails?.title}</p> */}
-            {/* <p>{productDetails?.details}</p> */}
-            <p>{productDetails?.subtitle}</p>
+            {/* <img src={productDetails?.image} alt=""  className='size-full'/> */}
+            <Image 
+                src={product.image}
+                alt={product.title}
+                // width={'full'}
+                // fill
+                // width={200}
+                // fill
+                // height={200}
+        //         // fill
+        // className="object-cover" // Using Tailwind for object-fit
+        // sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                // className="object-cover"
+                // priority // Loads this hero image first
+                
+                width={300} // Required props, but overridden by style
+                height={100}
+            />
 
-            {/* <Form isEmailVisible={true} isPickupDestinationVisible={false} submitBtnTitle={'Sign Up Here!'} /> */}
-            {/* // Inside DigitalDetails.tsx */}
-            {/* <Form 
-                // isEmailVisible={true} 
-                // isPickupDestinationVisible={false} 
+            {/* <p>{productDetails?.subtitle}</p> */}
+            <p>{product?.subtitle}</p>
+            {/* <Form activeProduct={productDetails} isEmailVisible={true} isPickupDestinationVisible={false} /> */}
+            <Form activeProduct={product} isEmailVisible={true} isPickupDestinationVisible={false} />
 
-                activeProduct={productDetails} // This passes "Download", "Buy Now", etc.
-            /> */}
-            <Form activeProduct={productDetails} isEmailVisible={true} isPickupDestinationVisible={false} />
-
-            <p className='font-bold'>More From This Creator</p>
-            {/* {gadgetsAndThingsDigital.filter(item => item.slug !== params.slug).slice(Math.floor(Math.random() * 3) + 1, 3).map(d =>  */}
-            {gadgetsAndThingsDigital.filter(item => item.slug !== slug).slice(0,3).map(d =>
-                <div key={d.slug} className='my-3'>
-                    <img src={d.image} alt={d.title} />
-                    <p>{d.title}</p>
-                </div>
-            )}
+             {/* Recommendations Section */}
+            <div>
+                <p className='font-bold'>More From This Creator</p>
+                {gadgetsAndThingsDigital.filter(item => item.slug !== slug).slice(0,3).map(d =>
+                    <div key={d.slug} className='my-3'>
+                        {/* <img src={d.image} alt={d.title} /> */}
+                        <Image 
+                            src={d.image}
+                            alt={d.title}
+                            // fill
+                            width={300}
+                            height={100}
+                        />
+                        <p>{d.title}</p>
+                    </div>
+                )}
+            </div>
         </div>
     </div>
     

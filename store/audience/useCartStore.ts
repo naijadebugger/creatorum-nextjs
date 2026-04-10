@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { type GadgetsAndThingsProductsAlias } from '../../types/audience-view-types/products.types.js';
+import { type GadgetsAndThingsProductsAlias } from '../../types/audience-types/products.types.js';
 
 // for each individual item in the cart
 interface CartItem {

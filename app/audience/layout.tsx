@@ -28,7 +28,7 @@
 
 
 // app/audience/layout.tsx
-import Header from "@/components/ui/AppHeader";
+import AppHeader from "@/components/ui/AppHeader";
 import ProfileSection from "@/components/ui/ProfileSection";
 
 export default function AudienceLayout({
@@ -38,7 +38,7 @@ export default function AudienceLayout({
 }) {
   return (
     <div>
-      <Header isShareButtonVisible={false} />
+      {/* <AppHeader isShareButtonVisible={false} /> */}
       <ProfileSection 
         slogan='“One for all”' 
         title='Welcome to Gadgets and Things!'

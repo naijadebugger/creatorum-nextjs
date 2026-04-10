@@ -1,7 +1,10 @@
+'use client'
+
 import React from 'react'
 import Header from '../../../components/ui/AppHeader';
-import { Link } from 'react-router-dom';
-import { useCartStore } from '../../../store/audience-view/useCartStore';
+// import { Link } from 'react-router-dom';
+import  Link  from 'next/link';
+import { useCartStore } from '../../../store/audience/useCartStore';
 
 const cardBtnStyling = 'px-30 place-self-center  bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap';
 
@@ -43,7 +46,8 @@ function Cart() {
     
         {cart.length > 0 && (
             <div className='grid'>
-                <Link to={'/audience-view/gadgets-and-things/products/check-out'} className={cardBtnStyling}>Checkout</Link>
+                {/* <Link to={'/audience/gadgets-and-things/products/check-out'} className={cardBtnStyling}>Checkout</Link> */}
+                <Link href={'/audience/gadgets-and-things/products/check-out'} className={cardBtnStyling}>Checkout</Link>
             </div>
         )}
 

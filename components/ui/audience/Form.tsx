@@ -21,20 +21,6 @@ interface InputFieldsetAttributes {
 }
 
 
-// this is for the inputs that have multiple options to select from
-// interface SelectFieldsetAttributes {
-//   id: string;
-//   name: string;
-//   label: string;
-//   // label?: string;
-//   placeholder: string;
-//   required?: boolean | undefined;
-// }
-
-// interface FormErrors {
-//   [key: string]: string;
-// }
-
 interface FormDataState {
   // fullName: string;
   fullName?: string; // checkout page doesn't include this field
@@ -167,19 +153,6 @@ const validatePickupDestination = (value: string): string | null => {
   return null
 
 }
-
-// function Form({ handleJoinForm }: FormProps) {
-// function Form({ onClose }: FormProps) {
-
-// interface FormProps {
-//   // field: string;
-//   isEmailVisible: boolean;
-//   // isFullName: boolean; // every component that requires this form has this field already
-//   isPickupDestinationVisible: boolean;
-//   submitBtnTitle?: string;
-// }
-
-// function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle, activeProduct }: FormProps) {
 function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: FormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -218,34 +191,8 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
     // return currentButtonTitle;
   };
 
-  // const currentButtonTitle = getDynamicButtonTitle();
-  // console.log("currentButtonTitle", currentButtonTitle)
-
-  // const [formData, setFormData] = useState<FormDataState>({
-  //   fullName: '',
-  //   email: '',
-  //   joiningAs: '',
-  //   purpose: '',
-    
-  //   pickupDestination: '',
-  // });
-
-  // const [errors, setErrors] = useState<FormErrors>({});
-  // const [touched, setTouched] = useState<{ [key: string]: boolean }>({});
   const [focusedField, setFocusedField] = useState<string | null>(null);
-  // const [isSubmitting, setIsSubmitting] = useState(false);
-  // const [isSuccess, setIsSuccess] = useState(false);
 
-  // const isFormValid = 
-  // formData.fullName?.trim() !== '' &&
-  // // if(formData.fullName.trim)/
-  // formData.email.trim() !== '' &&
-  // formData.joiningAs !== '' &&
-  // formData.purpose !== '' &&
-  // formData.pickupDestination?.trim() !== ''
-  // Object.keys(errors).length === 0;
-
-  // const hasAnyInput = Object.values(formData).some(value => value.trim() !== '');
   const hasAnyInput = Object.values(watchedValues).some(value => value.trim() !== '');
   
 
@@ -285,54 +232,6 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
     }
   ];
 
-  // const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  //   const { name, value } = e.target;
-  //   setFormData(prev => ({ ...prev, [name]: value }));
-
-  //   const field = inputFieldsetAttributes.find(f => f.name === name);
-  //   if (field?.validation) {
-  //     const error = field.validation(value);
-  //     setErrors(prev => {
-  //       const newErrors = { ...prev };
-  //       if (error) {
-  //         newErrors[name] = error;
-  //       } else {
-  //         delete newErrors[name];
-  //       }
-  //       return newErrors;
-  //     });
-  //   }
-  // };
-
-  // const handleSelectChange = (name: string, value: string) => {
-  //   setFormData(prev => ({ ...prev, [name]: value }));
-    
-  //   setErrors(prev => {
-  //     const newErrors = { ...prev };
-  //     delete newErrors[name];
-  //     return newErrors;
-  //   });
-  // };
-
-  // const handleBlur = (fieldName: string) => {
-  //   setTouched(prev => ({ ...prev, [fieldName]: true }));
-  //   setFocusedField(null);
-
-  //   if (fieldName === 'joiningAs' || fieldName === 'purpose') {
-  //     if (!formData[fieldName as keyof FormDataState]) {
-  //       setErrors(prev => ({
-  //         ...prev,
-  //         [fieldName]: 'This field is required'
-  //       }));
-  //     }
-  //   }
-  // };
-
-  // const handleFocus = (fieldName: string) => {
-  //   setFocusedField(fieldName);
-  // };
-
-  // const getFieldsetClassName = (fieldName: string) => {
   const getFieldsetClassName = (fieldName: keyof FormDataState) => {
     const isFocused = focusedField === fieldName;
     // const hasValue = formData[fieldName as keyof FormDataState];
@@ -384,90 +283,52 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
       {isSuccess ? (
         <FormSuccessView activeProduct={activeProduct} />
       ) : (
-        // <form className='flex flex-col gap-y-5' onSubmit={handleSubmit}>
         <form className='flex flex-col gap-y-5' onSubmit={handleSubmit(onSubmit)}>
           {inputFieldsetAttributes.map(inputAttribute => (
-         <>{inputAttribute.isFieldVisible && (
-            <>
+         inputAttribute.isFieldVisible && (
               <div key={inputAttribute.id}>
-              <fieldset 
-                className={getFieldsetClassName(inputAttribute.name)}
-                // style={
-                //   (focusedField === inputAttribute.name || (hasAnyInput && formData[inputAttribute.name as keyof FormDataState])) && 
-                //   !errors[inputAttribute.name]
-                //     ? {
-                //         backgroundImage: 'linear-gradient(white, white), linear-gradient(to right, #1F7F5C, #38E5A6)',
-                //         backgroundOrigin: 'padding-box, border-box',
-                //         backgroundClip: 'padding-box, border-box',
-                //       }
-                //     : undefined
-                // }
-                style={
-                  (focusedField === inputAttribute.name || !!watchedValues[inputAttribute.name as keyof FormDataState]) && 
-                  !errors[inputAttribute.name as keyof FormDataState]
-                    ? {
-                        backgroundImage: 'linear-gradient(white, white), linear-gradient(to right, #1F7F5C, #38E5A6)',
-                        backgroundOrigin: 'padding-box, border-box',
-                        backgroundClip: 'padding-box, border-box',
-                      }
-                    : undefined
-                }
-              >
-                <legend className='text-xs px-2 text-[#2C2C2C]'>
-                  {inputAttribute.label}
-                </legend>
-                {/* <input 
+                <fieldset 
+                  className={getFieldsetClassName(inputAttribute.name)}
+                  style={
+                    (focusedField === inputAttribute.name || !!watchedValues[inputAttribute.name as keyof FormDataState]) && 
+                    !errors[inputAttribute.name as keyof FormDataState]
+                      ? {
+                          backgroundImage: 'linear-gradient(white, white), linear-gradient(to right, #1F7F5C, #38E5A6)',
+                          backgroundOrigin: 'padding-box, border-box',
+                          backgroundClip: 'padding-box, border-box',
+                        }
+                      : undefined
+                  }
+                >
+                  <legend className='text-xs px-2 text-[#2C2C2C]'>
+                    {inputAttribute.label}
+                  </legend>
+            
+                  <input
                   className='w-full indent-2 text-[#2C2C2C] placeholder:text-[#C4C4C4] bg-transparent outline-none'
                   type={inputAttribute.type}
-                  name={inputAttribute.name}
                   placeholder={inputAttribute.placeholder}
-                  value={formData[inputAttribute.name as keyof FormDataState]}
-                  onChange={handleInputChange}
-                  onFocus={() => handleFocus(inputAttribute.name)}
-                  onBlur={() => handleBlur(inputAttribute.name)}
-                  required={inputAttribute.required}
-                /> */}
-
-                <input
-                className='w-full indent-2 text-[#2C2C2C] placeholder:text-[#C4C4C4] bg-transparent outline-none'
-                type={inputAttribute.type}
-                placeholder={inputAttribute.placeholder}
-                {...register(inputAttribute.name as keyof FormDataState, { 
-                  required: inputAttribute.required ? "This field is required" : false,
-                  validate: (value) => {
-                    if (!inputAttribute.validation) return true;
-                    const result = inputAttribute.validation(value || "");
-                    return result === null ? true : result;
-                  }
-                })}
-              />
-              </fieldset>
-              {/* {touched[inputAttribute.name] && errors[inputAttribute.name] && (
-                <p className="text-red-500 text-xs mt-1 px-4">{errors[inputAttribute.name]}</p>
-              )} */}
-
-              {/* {errors[inputAttribute.name as keyof FormDataState] && ( */}
-              {errors[inputAttribute.name] && (
-                // <p className="text-red-500 text-xs mt-1 px-4">
-                //   {errors[inputAttribute.name as keyof FormDataState]?.message}
-                // </p>
-                <p className="text-red-500 text-xs mt-1 px-4">{errors[inputAttribute.name]?.message}</p>
-              )}
-            </div>
-            </>
-           )}
-         </>
+                  {...register(inputAttribute.name as keyof FormDataState, { 
+                    required: inputAttribute.required ? "This field is required" : false,
+                    validate: (value) => {
+                      if (!inputAttribute.validation) return true;
+                      const result = inputAttribute.validation(value || "");
+                      return result === null ? true : result;
+                    }
+                  })}
+                />
+                </fieldset>
+              
+                {errors[inputAttribute.name] && (
+                  <p className="text-red-500 text-xs mt-1 px-4">{errors[inputAttribute.name]?.message}</p>
+                )}
+              </div>
+           )
+         
           ))}
           {activeProduct?.btnText && (
             <>
-              {/* <button 
-              type='submit' 
-              // disabled={!isFormValid || isSubmitting}
-              disabled={!isValid || isSubmitting}
-              className={cardBtnStyling}
-            >
-              {activeProduct?.btnText} 
-            </button> */}
+      
             {activeProduct?.btnText && (
             <button 
               type='submit' 
