@@ -69,165 +69,165 @@ export const gadgetsAndThingsDigital = [
   }
 ]
 
-export const gadgetsAndThingsProducts = [
-  {
-    id: 0,
-    slug: "iphone-7",
-    title: "Iphone 7",
-    // image: "",
-    images: [
-      "/images/audience/products-images/iphone-7/image0.png",
-      // "/images/audience/products-images/iphone-7/image1.png",
-    ],
-    price: 93000,
-    description: "",
-    keySpecifications: {
-       processor: "" ,
-       display: "" ,
-       memory: "" ,
-       storage: "",
-       battery: "",
-       camera: "" ,
-       weight: "",
-       colorOptions: 
-        ['', '', ' ', '']
-      ,
-    },
-    safetyTips: "",
-    dateReleased: "",
-    displayName: ""
-  },
-{
-    id: 1,
-    slug:"rolex-1",
-    title: "Rolex",
-    images: [
-      "/images/audience/products-images/rolex-1/image0.png",
-      // "/images/audience/products-images/rolex-1/image1.png",
-    ],
-    price: 32000,
-    description: "",
-    keySpecifications: {
-       processor: "" ,
-       display: "" ,
-       memory: "" ,
-       storage: "",
-       battery: "",
-       camera: "" ,
-       weight: "",
-       colorOptions: 
-        ['', '', ' ', '']
-      ,
-    },
-    safetyTips: "",
-    dateReleased: "",
-    displayName: ""
-  },
-  {
-    id: 2,
-    slug:"rolex-2",
-    title: "Rolex",
-    images: [
-      "/images/audience/products-images/rolex-2/image0.png",
-      "/images/audience/products-images/rolex-2/image1.png",
-    ],
-    price: 32000,
-    description: "",
-    keySpecifications: {
-       processor: "" ,
-       display: "" ,
-       memory: "" ,
-       storage: "",
-       battery: "",
-       camera: "" ,
-       weight: "",
-       colorOptions: 
-        ['', '', ' ', '']
-      ,
-    },
-    safetyTips: "",
-    dateReleased: "",
-    displayName: ""
-  },
-  {
-    id: 3,
-    slug: "apple-macbook-air",
-    title: "Apple Macbook Air",
-    images: [
-      "/images/audience/products-images/apple-macbook-air/image0.png",
-      // "/images/audience/products-images/apple-macbook-air/image1.png",
-    ],
-    price: 500000,
-    description: "Experience blazing-fast performance and all day battery life with the Apple Macbook Air powered by the M2 chip. Featuring a stunning 13.6 inch liquid retina display, sleek all-aluminum unibody design, and a fanless cooling system for silent operation. Perfect for students, creatives, and professionals who want powerful performance in a lightweight design.",
-    keySpecifications: {
-       processor: "Apple M2 Chip (8-core CPU, 10-core GPU)" ,
-       display: "13.6 inch Liquid Retina (2560x1664)" ,
-       memory: "8GB unified memory" ,
-       storage: "256GB SSD",
-       battery: "Up to 18 hours",
-       camera: "1080p Facetime HD" ,
-       weight: "1.24 kg",
-       colorOptions: 
-        ['Midnight', 'Starlight', 'Space Gray', 'Silver']
-      ,
-    },
-    safetyTips: "Ensure to pay through the escrow system. Once you have received your product, click on the “Confirm Delivery” Button to complete transaction",
-    dateReleased: "",
-    displayName: "Apple Macbook Air (M2, 13-inch, 2022)"
-  },
-  {
-    id: 4,
-    slug: "sony-atr-v",
-    title: "Sony A7R V",
-    images: [
-      "/images/audience/products-images/sony-atr-v/image0.png",
-      "/images/audience/products-images/sony-atr-v/image1.png",
-    ],
-    price: 200000,
-    description: "",
-    keySpecifications: {
-       processor: "" ,
-       display: "" ,
-       memory: "" ,
-       storage: "",
-       battery: "",
-       camera: "" ,
-       weight: "",
-       colorOptions: 
-        ['', '', ' ', '']
-      ,
-    },
-    safetyTips: "",
-    dateReleased: "",
-    displayName: ""
-  },
-  {
-    id: 5,
-    slug: "workspace-setup",
-    title: "Workspace Setup",
-    images: [
-      "/images/audience/products-images/workspace-setup/image0.png",
-      "/images/audience/products-images/workspace-setup/image1.png",
-    ],
-    price: 3000000,
-    description: "",
-    keySpecifications: {
-       processor: "" ,
-       display: "" ,
-       memory: "" ,
-       storage: "",
-       battery: "",
-       camera: "" ,
-       weight: "",
-       colorOptions: 
-        ['', '', ' ', '']
-      ,
-    },
-    safetyTips: "",
-    dateReleased: "",
-    displayName: ""
-  }
-]
+// export const gadgetsAndThingsProducts = [
+//   {
+//     id: 0,
+//     slug: "iphone-7",
+//     title: "Iphone 7",
+//     // image: "",
+//     images: [
+//       "/images/audience/products-images/iphone-7/image0.png",
+//       // "/images/audience/products-images/iphone-7/image1.png",
+//     ],
+//     price: 93000,
+//     description: "",
+//     keySpecifications: {
+//        processor: "" ,
+//        display: "" ,
+//        memory: "" ,
+//        storage: "",
+//        battery: "",
+//        camera: "" ,
+//        weight: "",
+//        colorOptions: 
+//         ['', '', ' ', '']
+//       ,
+//     },
+//     safetyTips: "",
+//     dateReleased: "",
+//     displayName: ""
+//   },
+// {
+//     id: 1,
+//     slug:"rolex-1",
+//     title: "Rolex",
+//     images: [
+//       "/images/audience/products-images/rolex-1/image0.png",
+//       // "/images/audience/products-images/rolex-1/image1.png",
+//     ],
+//     price: 32000,
+//     description: "",
+//     keySpecifications: {
+//        processor: "" ,
+//        display: "" ,
+//        memory: "" ,
+//        storage: "",
+//        battery: "",
+//        camera: "" ,
+//        weight: "",
+//        colorOptions: 
+//         ['', '', ' ', '']
+//       ,
+//     },
+//     safetyTips: "",
+//     dateReleased: "",
+//     displayName: ""
+//   },
+//   {
+//     id: 2,
+//     slug:"rolex-2",
+//     title: "Rolex",
+//     images: [
+//       "/images/audience/products-images/rolex-2/image0.png",
+//       "/images/audience/products-images/rolex-2/image1.png",
+//     ],
+//     price: 32000,
+//     description: "",
+//     keySpecifications: {
+//        processor: "" ,
+//        display: "" ,
+//        memory: "" ,
+//        storage: "",
+//        battery: "",
+//        camera: "" ,
+//        weight: "",
+//        colorOptions: 
+//         ['', '', ' ', '']
+//       ,
+//     },
+//     safetyTips: "",
+//     dateReleased: "",
+//     displayName: ""
+//   },
+//   {
+//     id: 3,
+//     slug: "apple-macbook-air",
+//     title: "Apple Macbook Air",
+//     images: [
+//       "/images/audience/products-images/apple-macbook-air/image0.png",
+//       // "/images/audience/products-images/apple-macbook-air/image1.png",
+//     ],
+//     price: 500000,
+//     description: "Experience blazing-fast performance and all day battery life with the Apple Macbook Air powered by the M2 chip. Featuring a stunning 13.6 inch liquid retina display, sleek all-aluminum unibody design, and a fanless cooling system for silent operation. Perfect for students, creatives, and professionals who want powerful performance in a lightweight design.",
+//     keySpecifications: {
+//        processor: "Apple M2 Chip (8-core CPU, 10-core GPU)" ,
+//        display: "13.6 inch Liquid Retina (2560x1664)" ,
+//        memory: "8GB unified memory" ,
+//        storage: "256GB SSD",
+//        battery: "Up to 18 hours",
+//        camera: "1080p Facetime HD" ,
+//        weight: "1.24 kg",
+//        colorOptions: 
+//         ['Midnight', 'Starlight', 'Space Gray', 'Silver']
+//       ,
+//     },
+//     safetyTips: "Ensure to pay through the escrow system. Once you have received your product, click on the “Confirm Delivery” Button to complete transaction",
+//     dateReleased: "",
+//     displayName: "Apple Macbook Air (M2, 13-inch, 2022)"
+//   },
+//   {
+//     id: 4,
+//     slug: "sony-atr-v",
+//     title: "Sony A7R V",
+//     images: [
+//       "/images/audience/products-images/sony-atr-v/image0.png",
+//       "/images/audience/products-images/sony-atr-v/image1.png",
+//     ],
+//     price: 200000,
+//     description: "",
+//     keySpecifications: {
+//        processor: "" ,
+//        display: "" ,
+//        memory: "" ,
+//        storage: "",
+//        battery: "",
+//        camera: "" ,
+//        weight: "",
+//        colorOptions: 
+//         ['', '', ' ', '']
+//       ,
+//     },
+//     safetyTips: "",
+//     dateReleased: "",
+//     displayName: ""
+//   },
+//   {
+//     id: 5,
+//     slug: "workspace-setup",
+//     title: "Workspace Setup",
+//     images: [
+//       "/images/audience/products-images/workspace-setup/image0.png",
+//       "/images/audience/products-images/workspace-setup/image1.png",
+//     ],
+//     price: 3000000,
+//     description: "",
+//     keySpecifications: {
+//        processor: "" ,
+//        display: "" ,
+//        memory: "" ,
+//        storage: "",
+//        battery: "",
+//        camera: "" ,
+//        weight: "",
+//        colorOptions: 
+//         ['', '', ' ', '']
+//       ,
+//     },
+//     safetyTips: "",
+//     dateReleased: "",
+//     displayName: ""
+//   }
+// ]
 
 export const gadgetsAndThingsFundIt = [ 
   {

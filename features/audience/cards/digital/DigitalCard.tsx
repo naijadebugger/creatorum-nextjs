@@ -51,6 +51,7 @@ function DigitalCard({ slug, title, subtitle, image, price, btnText, action }: G
           alt={title} 
           className='w-32 h-32 object-cover rounded-2xl flex-shrink-0' 
         />
+        
       )}
       
       {/* flex-1 to let the text fill the remaining space comfortably */}

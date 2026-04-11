@@ -1,18 +1,16 @@
 // Data Service (The Buffer)
 // Instead of importing gadgetsAndThingsDigital directly into components, I created this service file. 
 // This is where I'll plug in" the real backend later.
-import { gadgetsAndThingsDigital } from "../data/gadgets-and-things";
-import { GadgetsAndThingsDigitalAlias } from "@/types/audience-types";
+// import { gadgetsAndThingsDigital } from "../data/gadgets-and-things";
+import { 
+  GadgetsAndThingsDigitalAlias,
+  GadgetsAndThingsProductsAlias
+} from "@/types/audience-types";
 import { supabase } from "@/lib/supabaseClient";
 
 export const ProductService = {
-  // Now: Returns local data
-  // Later: fetch('https://api.creatorum.com/products')
-//   getAllProducts: async (): Promise<GadgetsAndThingsDigitalAlias[]> => {
-//     return gadgetsAndThingsDigital;
-//   },
-
-// Fetch ALL digital products for the tab view
+    
+  // Fetch ALL digital products for the tab view
   getAllProducts: async (): Promise<GadgetsAndThingsDigitalAlias[]> => {
     const { data, error } = await supabase
     .from('digital_products') // this must match Supabase table name
@@ -22,11 +20,7 @@ export const ProductService = {
     return data || [];
   },
 
-//   getProductBySlug: async (slug: string): Promise<GadgetsAndThingsDigitalAlias | undefined> => {
-//     return gadgetsAndThingsDigital.find(p => p.slug === slug);
-//   }
-
-// Fetch ONE specific product by slug for the details page
+  // Fetch ONE specific product by slug for the details page
   getProductBySlug: async (slug: string): Promise<GadgetsAndThingsDigitalAlias | null> => {
     const { data, error } = await supabase
       .from('digital_products')
@@ -39,8 +33,37 @@ export const ProductService = {
       return null;
     }
     return data;
+  },
+
+
+  // Fetch ALL physical products for the tab view
+  getAllPhysicalProducts: async (): Promise<GadgetsAndThingsProductsAlias[]> => {
+    const { data, error } = await supabase
+      .from('physical_products')
+      .select('*')
+      .order('id', { ascending: true });
+
+    if (error) throw new Error(error.message);
+    return data || [];
+  },
+
+  // Fetch ONE specific physical product by slug
+  getPhysicalProductBySlug: async (slug: string): Promise<GadgetsAndThingsProductsAlias | null> => {
+    const { data, error } = await supabase
+      .from('physical_products')
+      .select('*')
+      .eq('slug', slug)
+      .single();
+
+    if (error) {
+      console.error("Supabase Error (Physical):", error.message);
+      return null;
+    }
+    return data;
   }
 };
+
+// };
 
 
 // Because you already updated your DigitalDetails.tsx to use TanStack Query and the ProductService, you don't have to touch your UI components at all!

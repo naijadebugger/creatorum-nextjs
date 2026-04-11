@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link';
 // import { type GadgetsAndThingsProductsAlias } from 'types/audience-view-types/products.types';
 import { type GadgetsAndThingsProductsAlias } from '@/types/audience-types/products.types';
+import Image from 'next/image';
 
 // interface ProductsCardProps {
 //   slug: string;
@@ -27,7 +28,14 @@ function ProductsCard({ slug, title, images, price }: GadgetsAndThingsProductsAl
     <Link href={`/audience/products/${slug}`} className="block h-full">
     <div className="bg-white flex flex-col justify-center p-2 rounded-lg border  border-gray-200 shadow-sm">
       <div className='bg-gray-100 h-24 rounded-md mb-2 flex items-center justify-center'>
-        <img src={images[0]} alt={title} className='w-full h-full object-cover' /> 
+        {/* <img src={images[0]} alt={title} className='w-full h-full object-cover' />  */}
+        <Image
+          src={Array.isArray(images) ? images[0] : images} 
+          alt={title} 
+          className="w-full h-full object-cover" 
+          width={100}
+          height={100}
+      />
       </div>
       <p className='font-medium text-sm truncate'>{title}</p>
       {/* {subtitle && <p className='text-xs text-gray-500 truncate'>{subtitle}</p>} */}

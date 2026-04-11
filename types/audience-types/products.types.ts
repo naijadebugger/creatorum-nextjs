@@ -9,11 +9,13 @@ export interface GadgetsAndThingsProductsAlias {
     slug: string;
     title: string;
     // image: string;
-    images: string[];
+    // images: string[];
+    images: string;
     price?: number;
     description: string;
     // keySpecifications: { [key: string]: string}[];
-    keySpecifications: KeySpecifications[];
+    // keySpecifications: KeySpecifications[];
+    keySpecifications: KeySpecifications;
     safetyTips: string;
     dateReleased: string; //might change this to Date type i think
     displayName: string;

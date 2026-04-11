@@ -1,12 +1,4 @@
-// import DigitalDetails from "../../features/audience/cards/digital/DigitalDetails.js";
 
-// export default function DigitalDetailsPage(){
-//     return (
-//         <DigitalDetails />
-//     )
-// }
-
-// app/audience/digital-details/page.tsx
 'use client'; 
 
 // Use the @ alias to point to your new root features folder

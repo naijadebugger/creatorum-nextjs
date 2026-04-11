@@ -2,26 +2,43 @@
 
 import { useState } from 'react'
 import { useParams } from "next/navigation";
-import { gadgetsAndThingsProducts } from '@/features/audience/data/gadgets-and-things';
+// import { gadgetsAndThingsProducts } from '@/features/audience/data/gadgets-and-things';
+import { ProductService } from '../../services/productService';
 
 import ShareModal from '@/components/modals/ShareModal';
 import QuantitySelector from '@/components/ui/audience/QuantitySelector';
 import { useCartStore } from '@/store/audience/useCartStore';
 import ShareButton from '@/components/ui/audience/ShareButton';
+import { useQuery } from "@tanstack/react-query";
 
 function ProductsDetails() {
   let params = useParams()  
-  let productDetails = gadgetsAndThingsProducts.find(item => item.slug === params.slug);
-  console.log(productDetails)
+  // const slug = params.slug;
+  const slug = params?.slug as string; 
+
+  // fetch from supabase instead of local data 
+  const { data: productDetails, isLoading, error } = useQuery({
+    queryKey: ['physical-product', slug],
+    queryFn: () => ProductService.getPhysicalProductBySlug(slug),
+    enabled: !!slug, // Only run the query if slug actually exists
+  });
+
+  // let productDetails = gadgetsAndThingsProducts.find(item => item.slug === params.slug);
+  // console.log(productDetails)
 
   const cart = useCartStore((state) => state.cart);
-  const addToCart = useCartStore((state) => state.addToCart)
+  const addToCart = useCartStore((state) => state.addToCart);
+
 
   const [productTotal, setProductTotal] = useState(1);
   const [outfitSize, setOutfitSize] = useState("M"); 
   const [outfitColor, setOutfitColor] = useState("Space Gray");
   const [isShareModalActive, setIsShareModalActive] = useState<boolean>(false);
-  
+
+  // 2. LOADING & ERROR STATES
+  if (isLoading) return <div className="p-10 animate-pulse text-center">Loading Gadget...</div>;
+  if (error || !productDetails) return <div className="p-10 text-center text-red-500">Product not found.</div>;
+
   const isCurrProductAddedToCart = cart.some(item => item.productDetails?.slug === productDetails?.slug); // check if item is in cart
 
   const cardBtnStyling = 'px-8 bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap';
@@ -29,10 +46,11 @@ function ProductsDetails() {
   const formatPrice = (price?: number) => {
     if (price === undefined) return "Price on Request";
     return `NGN ${price.toLocaleString()}.00`;
-  }
+  };
+
 
   const handleAddToCart = () => {
-  if (!productDetails) return;
+    if (!productDetails) return;
 
     addToCart({
       newProductDetails: productDetails,
@@ -41,9 +59,11 @@ function ProductsDetails() {
       newProductColor: outfitColor,
       newCurrProduct: productDetails,
       discountAmount: 0,
-      productPrice: productDetails.price
+      productPrice: productDetails.price ?? 0,
     });
- }
+  }
+
+
 
   // const { cart } = useCart();
   // const { isAddedToCart, setIsAddedToCart, cart, setCart, cartTotal, setCartTotal,addToCart } = useCart();
@@ -84,7 +104,7 @@ function ProductsDetails() {
     <div className='relative p-4 space-y-1'>
       <div className='space-x-3'>
         <div className=' space-y-6'>
-          <section className='flex y-3'>
+          {/* <section className='flex y-3'>
             {productDetails?.images.map(image => 
           <div key={image} className='flex w-full'>
               <img 
@@ -95,7 +115,21 @@ function ProductsDetails() {
               />
             </div>
           )}
-          </section>
+          </section> */}
+
+          {/* 3. DYNAMIC RENDERING FROM SUPABASE DATA */}
+      <section className='flex y-3'>
+        {/* Handle both array and single string images */}
+        {Array.isArray(productDetails.images) ? (
+          productDetails.images.map(image => (
+            <div key={image} className='flex w-full'>
+              <img src={image} alt={productDetails.title} className='w-full h-60 object-cover' />
+            </div>
+          ))
+        ) : (
+          <img src={productDetails.images} alt={productDetails.title} className='w-full h-60 object-cover' />
+        )}
+      </section>
 
           <p>{productDetails?.displayName}</p>
           {/* i have a get the dateReleased */}
@@ -124,7 +158,7 @@ function ProductsDetails() {
             <p>{productDetails?.description}</p>
           </section>
 
-        <section className='space-y-0.5'>
+        {/* <section className='space-y-0.5'>
               <p className='text-[#1F7F5C]'>Key Specifications</p>
               {productDetails?.keySpecifications && (
                 <div className='text-nowrap'>
@@ -135,10 +169,30 @@ function ProductsDetails() {
                   <p>Battery: {productDetails.keySpecifications.battery}</p>
                   <p>Camera: {productDetails.keySpecifications.camera}</p>
                   <p>Weight: {productDetails.keySpecifications.weight}</p>
-                  <p>Color Options: {productDetails.keySpecifications.colorOptions?.join(', ')}</p>
+                  <p>Color Options: {
+                    Array.isArray(productDetails.keySpecifications.colorOptions) 
+                      ? productDetails.keySpecifications.colorOptions.join(', ') 
+                      : productDetails.keySpecifications.colorOptions
+                  }
+                </p>
                 </div>
               )}
-          </section>
+          </section> */}
+
+          <section className='space-y-0.5'>
+  <p className='text-[#1F7F5C] font-semibold'>Key Specifications</p>
+  {productDetails?.keySpecifications && (
+    <div className='bg-gray-50 p-3 rounded-xl space-y-1'>
+      {Object.entries(productDetails.keySpecifications).map(([key, value]) => (
+        <p key={key} className="text-sm">
+          <span className="capitalize font-medium">{key}:</span> {
+            Array.isArray(value) ? value.join(', ') : String(value)
+          }
+        </p>
+      ))}
+    </div>
+  )}
+</section>
           
           <section className='space-y-0.5'>
             <p className='text-[#1F7F5C]'>Safety Tips</p>
@@ -166,13 +220,21 @@ function ProductsDetails() {
         <button className={cardBtnStyling}>Buy Now</button>
           </section>
       
-      <ShareModal
+      {/* <ShareModal
         // isOpen={isShareModalActive} 
         // onClose={() => setIsShareModalActive(false)} 
         productImage={productDetails?.images[0] || ''}
         productTitle={productDetails?.title || ''}
         // productSubtitle={`${productDetails?.}  ${productDetails?.price}`}
         // url={productDetails.url || ''}
+        url={typeof window !== 'undefined' ? window.location.href : ''}
+        
+      /> */}
+
+
+            <ShareModal
+        productImage={Array.isArray(productDetails?.images) ? productDetails.images[0] : (productDetails?.images || '')}
+        productTitle={productDetails?.title || ''}
         url={typeof window !== 'undefined' ? window.location.href : ''}
       />
 
