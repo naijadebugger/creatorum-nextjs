@@ -229,49 +229,49 @@ export const gadgetsAndThingsDigital = [
 //   }
 // ]
 
-export const gadgetsAndThingsFundIt = [ 
-  {
-    id: 0,
-    slug: "cleanup-of-gulf-of-guinea",
-    title: "Cleanup of Gulf of Guinea: Enough is enough",
-    subtitle: "Help support volunteers to clean up our...",
-    image: "/images/audience/fund-it-images/cleanup-of-gulf-of-guinea.png",
-    // url: 
-    // btnText:"View Details",
-    btnText:"Donate",
-    action: "View_Details"
-  },
-  {
-    id: 1,
-    slug: "help-save-sheep",
-    title: "Save Blah blah blah sheep: They aren’t feeling good",
-    subtitle: "Contribute against animal(sheep) cruelty in Nigeria",
-    image: "/images/audience/fund-it-images/sheep.png",
-    // url: 
-    btnText:"Help Save Sheep!",
-    action: "Help_Save_Sheep"
-  },
-  {
-    id: 2,
-    slug: "contribute",
-    title: "Help your guy out",
-    subtitle: "Your support would go a long way in my hustle",
-    image: "/images/audience/fund-it-images/guy.png",
-    // url: 
-    btnText:"contribute",
-    action: "CONTRIBUTE"
-  },
-  {
-    id: 3,
-    slug: "funding",
-    title: "Funding for my friend",
-    subtitle: "Help my friend pay for his next year’s tution",
-    image: "/images/audience/fund-it-images/funding.png",
-    // url: 
-    btnText:"Fund me",
-    action: "FUND"
-  }
-];
+// export const gadgetsAndThingsFundIt = [ 
+//   {
+//     id: 0,
+//     slug: "cleanup-of-gulf-of-guinea",
+//     title: "Cleanup of Gulf of Guinea: Enough is enough",
+//     subtitle: "Help support volunteers to clean up our...",
+//     image: "/images/audience/fund-it-images/cleanup-of-gulf-of-guinea.png",
+//     // url: 
+//     // btnText:"View Details",
+//     btnText:"Donate",
+//     action: "View_Details"
+//   },
+//   {
+//     id: 1,
+//     slug: "help-save-sheep",
+//     title: "Save Blah blah blah sheep: They aren’t feeling good",
+//     subtitle: "Contribute against animal(sheep) cruelty in Nigeria",
+//     image: "/images/audience/fund-it-images/sheep.png",
+//     // url: 
+//     btnText:"Help Save Sheep!",
+//     action: "Help_Save_Sheep"
+//   },
+//   {
+//     id: 2,
+//     slug: "contribute",
+//     title: "Help your guy out",
+//     subtitle: "Your support would go a long way in my hustle",
+//     image: "/images/audience/fund-it-images/guy.png",
+//     // url: 
+//     btnText:"contribute",
+//     action: "CONTRIBUTE"
+//   },
+//   {
+//     id: 3,
+//     slug: "funding",
+//     title: "Funding for my friend",
+//     subtitle: "Help my friend pay for his next year’s tution",
+//     image: "/images/audience/fund-it-images/funding.png",
+//     // url: 
+//     btnText:"Fund me",
+//     action: "FUND"
+//   }
+// ];
 
 export const gadgetsAndThingsLinks = [
   {

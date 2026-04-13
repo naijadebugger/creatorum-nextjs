@@ -20,7 +20,7 @@ function ProductsDetails() {
   const { data: productDetails, isLoading, error } = useQuery({
     queryKey: ['physical-product', slug],
     queryFn: () => ProductService.getPhysicalProductBySlug(slug),
-    enabled: !!slug, // Only run the query if slug actually exists
+    enabled: !!slug,
   });
 
   // let productDetails = gadgetsAndThingsProducts.find(item => item.slug === params.slug);
@@ -35,7 +35,6 @@ function ProductsDetails() {
   const [outfitColor, setOutfitColor] = useState("Space Gray");
   const [isShareModalActive, setIsShareModalActive] = useState<boolean>(false);
 
-  // 2. LOADING & ERROR STATES
   if (isLoading) return <div className="p-10 animate-pulse text-center">Loading Gadget...</div>;
   if (error || !productDetails) return <div className="p-10 text-center text-red-500">Product not found.</div>;
 

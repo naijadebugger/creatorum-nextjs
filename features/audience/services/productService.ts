@@ -7,10 +7,11 @@ import {
   GadgetsAndThingsProductsAlias
 } from "@/types/audience-types";
 import { supabase } from "@/lib/supabaseClient";
+import { GadgetsAndThingsFundItAlias } from "@/types/audience-types/fundIt.types";
 
 export const ProductService = {
     
-  // Fetch ALL digital products for the tab view
+  // Fetch all digital products for the tab view
   getAllProducts: async (): Promise<GadgetsAndThingsDigitalAlias[]> => {
     const { data, error } = await supabase
     .from('digital_products') // this must match Supabase table name
@@ -20,7 +21,7 @@ export const ProductService = {
     return data || [];
   },
 
-  // Fetch ONE specific product by slug for the details page
+  // Fetch a specific product by slug for the details page
   getProductBySlug: async (slug: string): Promise<GadgetsAndThingsDigitalAlias | null> => {
     const { data, error } = await supabase
       .from('digital_products')
@@ -34,9 +35,9 @@ export const ProductService = {
     }
     return data;
   },
+  
 
-
-  // Fetch ALL physical products for the tab view
+  // Fetch all physical products for the tab view
   getAllPhysicalProducts: async (): Promise<GadgetsAndThingsProductsAlias[]> => {
     const { data, error } = await supabase
       .from('physical_products')
@@ -47,7 +48,7 @@ export const ProductService = {
     return data || [];
   },
 
-  // Fetch ONE specific physical product by slug
+  // Fetch one specific physical product by slug
   getPhysicalProductBySlug: async (slug: string): Promise<GadgetsAndThingsProductsAlias | null> => {
     const { data, error } = await supabase
       .from('physical_products')
@@ -60,6 +61,43 @@ export const ProductService = {
       return null;
     }
     return data;
+  },
+
+  // Fetch all Fund It projects
+  getFundItProjects: async () => {
+    const { data, error } = await supabase
+      .from('fund_it_projects')
+      .select('*')
+      .order('id', { ascending: true });
+
+    if (error) throw new Error(error.message);
+    return data || [];
+  },
+
+  // Fetch a specific Fund It project (for the details page)
+getFundItProjectBySlug: async (slug: string): Promise<GadgetsAndThingsFundItAlias | null> => {
+  const { data, error } = await supabase
+    .from('fund_it_projects')
+    .select('*')
+    .eq('slug', slug)
+    .single();
+
+  if (error) {
+    console.error("Supabase Error (FundIt):", error.message);
+    return null;
+  }
+  return data;
+},
+
+  // Fetch all External Links
+  getExternalLinks: async () => {
+    const { data, error } = await supabase
+      .from('external_links')
+      .select('*')
+      .order('id', { ascending: true });
+
+    if (error) throw new Error(error.message);
+    return data || [];
   }
 };
 

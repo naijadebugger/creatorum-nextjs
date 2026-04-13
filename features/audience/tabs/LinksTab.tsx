@@ -38,7 +38,7 @@ function LinksTab() {
         className='flex-shrink-0 p-2 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer'
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" d="M12 12h.01m0-7h.01m0 14h.01"/>
+          <path fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2.5" d="M12 12h.01m0-7h.01m0 14h.01"/>
         </svg>
       </button>
     </div>

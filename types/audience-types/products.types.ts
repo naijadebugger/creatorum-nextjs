@@ -9,8 +9,7 @@ export interface GadgetsAndThingsProductsAlias {
     slug: string;
     title: string;
     // image: string;
-    // images: string[];
-    images: string;
+    images: string[];
     price?: number;
     description: string;
     // keySpecifications: { [key: string]: string}[];
