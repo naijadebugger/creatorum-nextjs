@@ -1,12 +1,19 @@
 import React, { useState } from 'react'
-import { gadgetsAndThingsLinks } from '@/features/audience/data/gadgets-and-things';
+// import { gadgetsAndThingsLinks } from '@/features/audience/data/gadgets-and-things';
 import { X } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { ProductService } from '../services/productService';
 
 function LinksTab() {
-
-  const [isRedirectNoticeActive, setIsRedirectNoticeActive] = useState<boolean>(false);
-  const [activeTarget, setActiveTarget] = useState({ title: '', url: '' });
   
+    const [isRedirectNoticeActive, setIsRedirectNoticeActive] = useState<boolean>(false);
+    const [activeTarget, setActiveTarget] = useState({ title: '', url: '' });
+    
+
+  const { data : externalLinks, isLoading, error } = useQuery({
+    queryKey: ['external-links'],
+    queryFn: ProductService.getExternalLinks,
+  })
 
   const handleKebabMenu = (action: string, title: string, url: string) => {
     if(action !== 'EXTERNAL_LINK') return; // i haven't handle the other links
@@ -18,7 +25,7 @@ function LinksTab() {
 
   return (
   <div className='relative p-4 space-y-4 min-h-screen w-full'>
-  {gadgetsAndThingsLinks?.map(link => 
+  {externalLinks?.map(link => 
     <div 
       key={link.id} 
       className='flex items-center gap-x-4 p-4 bg-white rounded-[1.5rem] shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-50'

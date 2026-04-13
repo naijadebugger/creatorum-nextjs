@@ -273,32 +273,32 @@ export const gadgetsAndThingsDigital = [
 //   }
 // ];
 
-export const gadgetsAndThingsLinks = [
-  {
-    id: 0,
-    slug: "sony-referral",
-    title: "Sony’s Sign Up Referral",
-    subtitle: "Get a free trial extension when you sign up with my link.",
-    image: "/images/audience/tab-links/links-tab-images/sony-referral.png",
-    url: "https://sony.com/signup?ref=chibuikem",
-    action: "EXTERNAL_LINK"
-  },
-  {
-    id: 1,
-    slug: "instagram-handle",
-    title: "Instagram Handle",
-    subtitle: "Check me out on IG using this link.",
-    image: "/images/audience/tab-links/links-tab-images/instagram-logo.png",
-    url: "https://instagram.com/yourhandle",
-    action: "SOCIAL_LINK"
-  },
-  {
-    id: 2,
-    slug: "tiktok-handle",
-    title: "TikTok Handle",
-    subtitle: "Check me out on TikTok using this link.",
-    image: "/images/audience/tab-links/links-tab-images/tiktok-logo.png",
-    url: "https://tiktok.com/@yourhandle",
-    action: "SOCIAL_LINK"
-  }
-];
+// export const gadgetsAndThingsLinks = [
+//   {
+//     id: 0,
+//     slug: "sony-referral",
+//     title: "Sony’s Sign Up Referral",
+//     subtitle: "Get a free trial extension when you sign up with my link.",
+//     image: "/images/audience/tab-links/links-tab-images/sony-referral.png",
+//     url: "https://sony.com/signup?ref=chibuikem",
+//     action: "EXTERNAL_LINK"
+//   },
+//   {
+//     id: 1,
+//     slug: "instagram-handle",
+//     title: "Instagram Handle",
+//     subtitle: "Check me out on IG using this link.",
+//     image: "/images/audience/tab-links/links-tab-images/instagram-logo.png",
+//     url: "https://instagram.com/yourhandle",
+//     action: "SOCIAL_LINK"
+//   },
+//   {
+//     id: 2,
+//     slug: "tiktok-handle",
+//     title: "TikTok Handle",
+//     subtitle: "Check me out on TikTok using this link.",
+//     image: "/images/audience/tab-links/links-tab-images/tiktok-logo.png",
+//     url: "https://tiktok.com/@yourhandle",
+//     action: "SOCIAL_LINK"
+//   }
+// ];
