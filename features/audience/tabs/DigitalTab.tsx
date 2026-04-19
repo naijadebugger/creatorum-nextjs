@@ -1,71 +1,52 @@
-// import React from 'react'
-// import Header from '../layout/Header'
-// import ProfileSection from '../layout/ProfileSection'
-// import TabLinks from '../layout/TabLinks'
-// import SearchBar from '../ui/SearchBar'
-
-// interface DigitalCardProps {
-//   slug: string;
-//   title: string;
-//   subtitle?: string;
-//   image: string;
-//   price?: number;
-//   btnText: string;
-//   action: string;
-// }
-
-// function DigitalCard({ slug, title, subtitle, image, price, btnText, action }: DigitalCardProps) {
-//   return (
-//     <div className="bg-white min-h-screen">
-//       {/* header with back button */}
-//       <Header />
-
-//       {/* profile section with quote */}
-//       <ProfileSection />
-
-//       {/* tab links */}
-//       <TabLinks />
-
-//       {/* search Digitals header */}
-//       <SearchBar />
-
-//       {/* Digitals display with specific order */}
-
-
-//     </div>
-//   )
-// }
-
-// export default DigitalCard
-
 import React from 'react'
 import { useState, useEffect } from 'react'
 // import { gadgetsAndThingsDigital } from '@/features/audience/data/gadgets-and-things';
-import { gadgetsAndThingsDigital } from '@/features/audience/data/gadgets-and-things';
+// import { gadgetsAndThingsDigital } from '@/features/audience/data/gadgets-and-things';
 import DigitalCard from '../cards/digital/DigitalCard'
-import TabLinks from '../layout/TabLinks';
-import ProfileSection from '../../../components/ui/ProfileSection';
-import Header from '../layout/Header';
-import SearchBar from '../../../components/ui/audience/SearchBar';
 import { type GadgetsAndThingsDigitalAlias } from '../../../types/audience-types/digital.types';
+import { ProductService } from '../services/productService';
+import { useParams } from 'next/navigation';
+import { useQuery } from '@tanstack/react-query';
 
-function DigitalTab() {
-    // interface ActiveTab {
-    //     tab :
-    // }
-    // const [ aciveTab, setActiveTab ] = useState<string>("digital")
-    // const [ activeTab, setActiveTab ] = useState<"Digital" | "Digitals" | "Fund it" | "Links" >("Digital");
+interface DigitalTabProps {
+    initialDigitalData: GadgetsAndThingsDigitalAlias[];
+}
+
+function DigitalTab({ initialDigitalData } : DigitalTabProps) {
+
+    const params = useParams();
+    const slug = params?.slug as string;
+
+    const { data: product, isLoading, error } = useQuery({
+        queryKey: ['product', slug],
+        // queryFn: () => ProductService.getProductBySlug(slug),
+        // queryFn: () => ProductService.getAllDigitalProducts(slug),
+        queryFn: () => ProductService.getAllDigitalProducts(),
+        initialData: initialDigitalData, 
+    });
+
+    console.log('product', product)
 
 
  
     // special cards
-    const mentorshipSession = (gadgetsAndThingsDigital as GadgetsAndThingsDigitalAlias[]).find(p => p.slug === 'mentorship-session');
-    const myNewTemplate = (gadgetsAndThingsDigital as GadgetsAndThingsDigitalAlias[]).find(p => p.slug === 'my-new-template');
+    const mentorshipSession = product?.find(p => p.slug === 'mentorship-session');
+    const myNewTemplate = product?.find(p => p.slug === 'my-new-template');
+
+    // const mentorshipSession = slug === "mentorship-session" ? product : null;
+    // const myNewTemplate =  slug === "my-new-template" ? product : null;
+
     
     // regular cards
-    const regularDigitals = (gadgetsAndThingsDigital as GadgetsAndThingsDigitalAlias[]).filter(p => 
+    const regularDigitals = product?.filter(p => 
         p.slug !== 'mentorship-session' && p.slug !== 'my-new-template'
     );
+
+    // const regularDigitals = (slug !== 'mentorship-session' && slug !== 'my-new-template') || null;
+    // const regularDigital = (slug !== 'mentorship-session' && slug !== 'my-new-template') ? product : null;
+
+    if (isLoading) return <div className="p-10 animate-pulse text-center">Loading Products...</div>;
+    if (error) return <div className="p-10 text-center text-red-500">Product not found.</div>;
 
     return (
     // <div className="max-w-md mx-auto bg-white min-h-screen">
@@ -93,7 +74,7 @@ function DigitalTab() {
           )}
 
           {/* regular cards in the middle, wrapped in a grid */}
-          {regularDigitals.length > 0 && (
+          {(regularDigitals !== undefined && regularDigitals?.length > 0) && (
               <div className="grid grid-cols-2 gap-3">
                   {regularDigitals.map(p => (
                       <DigitalCard 
@@ -108,7 +89,7 @@ function DigitalTab() {
                           action={p.action}
                       />
                   ))}
-              </div>                    
+              </div>                  
 
           )}
 

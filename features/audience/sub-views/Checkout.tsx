@@ -1,12 +1,14 @@
+'use client'
+
 import React, { useState } from 'react'
 import Header from '../../../components/ui/AppHeader'
 import Button from '../../../components/ui/audience/Button'
 import Form from '../../../components/ui/audience/Form'
-import { useNavigate } from 'react-router-dom'
 // import { useCart } from '../../../context/audience-view-context/CartContext'
 import OrderSuccessView from '../../../components/ui/audience/OrderSuccessView'
 import OrderPending from '../../../components/ui/audience/OrderPending'
-import { useCheckout } from '../../../hooks/useCheckout'
+// import { useCheckout } from '@/features/audience/hooks/useCheckout';
+// import { useCheckout } from '@/features/audience/services/';
 import { useCartStore } from '../../../store/audience/useCartStore'
 
 function Checkout() {
@@ -15,10 +17,10 @@ function Checkout() {
   const cart = useCartStore((state) => state.cart)
   const cartTotal = useCartStore((state) => state.cartTotal)
   // const [isOrderSuccessful, setIsOrderSuccessful] = useState(false)
-  const { mutate, isPending, isSuccess } = useCheckout();
+  // const { mutate, isPending, isSuccess } = useCheckout();
 
   const handleConfirmOrder = () => {
-    mutate(cart)
+    // mutate(cart)
 
     // will update this when the backend is ready to confirm this
     // probably attach a useEffect to the response from them
@@ -51,8 +53,8 @@ function Checkout() {
     </div>
 
     {/* {isOrderSuccessful && <OrderSuccessView  /> } */}
-    {isSuccess && <OrderSuccessView  /> }
-    {isPending && <OrderPending /> }
+    {/* {isSuccess && <OrderSuccessView  /> } */}
+    {/* {isPending && <OrderPending /> } */}
 
 
     </>

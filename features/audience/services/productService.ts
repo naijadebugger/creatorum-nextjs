@@ -4,6 +4,7 @@
 // import { gadgetsAndThingsDigital } from "../data/gadgets-and-things";
 import { 
   GadgetsAndThingsDigitalAlias,
+  GadgetsAndThingsExternalLinksAlias,
   GadgetsAndThingsProductsAlias
 } from "@/types/audience-types";
 import { supabase } from "@/lib/supabaseClient";
@@ -12,9 +13,9 @@ import { GadgetsAndThingsFundItAlias } from "@/types/audience-types/fundIt.types
 export const ProductService = {
     
   // Fetch all digital products for the tab view
-  getAllProducts: async (): Promise<GadgetsAndThingsDigitalAlias[]> => {
+  getAllDigitalProducts: async (): Promise<GadgetsAndThingsDigitalAlias[]> => {
     const { data, error } = await supabase
-    .from('digital_products') // this must match Supabase table name
+    .from('digital_products')
     .select('*');
 
     if (error) throw new Error(error.message);
@@ -74,7 +75,7 @@ export const ProductService = {
     return data || [];
   },
 
-  // Fetch a specific Fund It project (for the details page)
+  // Fetch a specific Fund It project
 getFundItProjectBySlug: async (slug: string): Promise<GadgetsAndThingsFundItAlias | null> => {
   const { data, error } = await supabase
     .from('fund_it_projects')
@@ -90,14 +91,15 @@ getFundItProjectBySlug: async (slug: string): Promise<GadgetsAndThingsFundItAlia
 },
 
   // Fetch all External Links
-  getExternalLinks: async () => {
+  // getExternalLinks: async () => {
+  getExternalLinks: async (): Promise<GadgetsAndThingsExternalLinksAlias[]> => {
     const { data, error } = await supabase
       .from('external_links')
       .select('*')
       .order('id', { ascending: true });
 
     if (error) throw new Error(error.message);
-    return data || [];
+    return data as GadgetsAndThingsExternalLinksAlias[] || [];
   }
 };
 

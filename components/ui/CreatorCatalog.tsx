@@ -27,9 +27,10 @@ function CreatorCatalog() {
             <Image 
                 src='/assets/landing-page/creator-catalog/creator-catalog.jpeg'
                 alt="creator catalog" 
+                className=''
                 // className='size-full' // for Next.s to stop giving error when i run the code 
-                width={140} // Now TS and the Browser are happy
-                height={300}
+                width={400} // Now TS and the Browser are happy
+                height={200}
             />
             <p className='font-bold text-xl text-center'>Effortless Checkout Experience</p>
             <div className='space-y-1'>

@@ -37,7 +37,8 @@
 
 
 // Content: This layout should wrap the {children} and include the navigation component shown at the bottom of your Figma mocks.
-import "./globals.css";
+// import "./globals.css";
+import "@/app/globals.css";
 import QueryProvider from "@/components/providers/QueryProvider";
 import ToastProvider from "@/components/providers/ToastProvider";
 

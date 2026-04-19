@@ -3,8 +3,11 @@ import React, { useState } from 'react'
 import { X } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { ProductService } from '../services/productService';
+// import { type GadgetsAndThingsLinksAlias } from '@/types/audience-types';
 
-function LinksTab() {
+// function LinksTab({products}: {products: GadgetsAndThingsLinksAlias[]}) {
+  // function LinksTab({products}: {: any[]}) {
+  function LinksTab() {
   
     const [isRedirectNoticeActive, setIsRedirectNoticeActive] = useState<boolean>(false);
     const [activeTarget, setActiveTarget] = useState({ title: '', url: '' });
@@ -23,11 +26,15 @@ function LinksTab() {
 
   }
 
+  if (isLoading) return <div className="p-10 animate-pulse text-center">Loading External links...</div>;
+  if (error) return <div className="text-center text-red-500">Failed to External links.</div>;
+
   return (
   <div className='relative p-4 space-y-4 min-h-screen w-full'>
   {externalLinks?.map(link => 
     <div 
-      key={link.id} 
+      // key={link.id} 
+      key={link.slug}
       className='flex items-center gap-x-4 p-4 bg-white rounded-[1.5rem] shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-50'
     >
       {/* Icon */}

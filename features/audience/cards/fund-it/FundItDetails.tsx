@@ -73,7 +73,7 @@ const [hasDonated, setHasDonated] = useState<boolean>(false);
 //   return `NGN ${price.toLocaleString()}.00`;
 // }
 
-const handleIncreaseQtn = () => !hasDonated && setDonationAmount(prev => prev + 1000); // usually donations go up by larger increments
+const handleIncreaseQtn = () => !hasDonated && setDonationAmount(prev => prev + 1000); 
 const handleDecreaseQtn = () => !hasDonated && donationAmount > 1000 && setDonationAmount(prev => prev - 1000);
 
 const handleDonate = () => [
@@ -89,13 +89,13 @@ if (error || !project) return <div className="p-4">Product not found.</div>;
 return (
   <div className='p-4 space-y-5'>
     {/* <img src={productDetails?.image} alt={productDetails?.title} className='w-100 h-50 objectcover rounded-2xl '/> */}
-    <Image 
+    {/* <Image 
       src={project?.image}
       alt={project?.title}
       className='w-100 h-50 rounded-2xl '
       width={100}
       height={50}
-    />
+    /> */}
     
     <section>
     {/* <p>{productDetails?.title}</p> */}

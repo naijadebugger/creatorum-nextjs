@@ -7,16 +7,20 @@ import { ProductService } from '../services/productService'
 import FundItCard from '../cards/fund-it/FundItCard'
 
 // import React from 'react'
-import { type GadgetsAndThingsFundItAlias } from '../../../types/audience-types/fundIt.types'
+import { type GadgetsAndThingsFundItAlias } from '@/types/audience-types/'
 // import { gadgetsAndThingsFundIt } from '@/features/audience/data/gadgets-and-things';
 
+interface FundItTabProps{
+  initialFundItProjects: GadgetsAndThingsFundItAlias[]
+}
 
-function FundItTab() {  
 
-  // 1. Fetch live data from Supabase
+// function FundItTab({ initialFundItProjects }: FundItTabProps) {  
+function FundItTab({ initialFundItProjects }: FundItTabProps) {
   const { data: projects, isLoading, error } = useQuery({
     queryKey: ['fund-it-projects'],
     queryFn: ProductService.getFundItProjects,
+    initialData: initialFundItProjects,
   });
 
   // cards at the bottom grid

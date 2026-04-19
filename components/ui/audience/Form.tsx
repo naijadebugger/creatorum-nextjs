@@ -55,7 +55,7 @@ interface FormProps {
     btnText: string;
     price?: number; // optional since free guides might not have it
     [key: string]: any; // allows extra fields without crashing the type checker
-  } | undefined;
+  } | undefined | null;
 }
 
 function CustomSelect({ 
@@ -281,7 +281,15 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
   return (
     <div className='py-10 px-6 lg:px-10 w-full rounded-3xl bg-[#F9FBFA] flex flex-col gap-y-6 '>
       {isSuccess ? (
-        <FormSuccessView activeProduct={activeProduct} />
+        // <FormSuccessView activeProduct={activeProduct} />
+        <FormSuccessView
+          activeProduct={
+            activeProduct
+              ? { btnText: activeProduct.btnText, action: activeProduct.action }
+              : undefined
+          }
+        />
+
       ) : (
         <form className='flex flex-col gap-y-5' onSubmit={handleSubmit(onSubmit)}>
           {inputFieldsetAttributes.map(inputAttribute => (

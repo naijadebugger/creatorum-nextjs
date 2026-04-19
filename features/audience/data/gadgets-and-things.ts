@@ -1,73 +1,73 @@
 import { details } from "framer-motion/client";
 
 // export const gadgetsAndThings = [
-export const gadgetsAndThingsDigital = [
-  {
-    id: 0,
-    slug: "mentorship-session",
-    title: "Mentorship Session: See what the pros are doing.",
-    image: "/images/audience/digital-images/image0.png",
-    price: 1500,
-    btnText: "Book me Now",
-    action: "BOOKING",
-    details: "Not Available for now, Check back later!"
-  },
-{
-    id: 1,
-    slug:"free-guide",
-    title: "FREE Guide from Zero to Hero in 10 days",
-    subtitle: "The beginner ultimate pack",
-    image: "/images/audience/digital-images/image1.png",
-    btnText: "Download",
-    action: "DOWNLOAD",
-    details: "Not Available for now, Check back later!"
-  },
-  {
-    id: 2,
-    slug:"my-tools",
-    title: "All about My Tools!",
-    subtitle: "A guide to discovering everything to know...",
-    image: "/images/audience/digital-images/image2.png",
-    price: 2300,
-    btnText: "Buy Now",
-    action: "BUY",
-    details: "Not Available for now, Check back later!"
-  },
-  {
-    id: 3,
-    slug: "get-tickets",
-    title: "Get tickets 20% off for my upcoming Webinar",
-    image: "/images/audience/digital-images/image3.png",
-    price: 500000,
-    btnText: "Get my Ticket!",
-    action: "TICKET",
-    details: "Not Available for now, Check back later!"
-  },
-  {
-    id: 4,
-    slug: "weekly-magazines-sign-up",
-    title: "Sign up for my weekly magazine FREE!",
-    subtitle: "Join 2.3M subscribers NOW",
-    image: "/images/audience/digital-images/image4.png",
-    price: 200000,
-    btnText: "Sign Up Here!",
-    action: "SIGNUP", 
-    // based on the Figma, i think others may exclude this
-    //  for the product details page
-    details: "Weekly magazine sign up, Get it FREE!" 
-  },
-  {
-    id: 5,
-    slug: "my-new-template",
-    title: "My New Template: tools to organize",
-    image: "/images/audience/digital-images/image5.png",
-    price: 3000000,
-    btnText: "Get Mine",
-    // action: "GET_MINE"
-    action: "GET_NEW_TEMPLATE",
-    details: "Not Available for now, Check back later!"
-  }
-]
+// export const gadgetsAndThingsDigital = [
+//   {
+//     id: 0,
+//     slug: "mentorship-session",
+//     title: "Mentorship Session: See what the pros are doing.",
+//     image: "/images/audience/digital-images/image0.png",
+//     price: 1500,
+//     btnText: "Book me Now",
+//     action: "BOOKING",
+//     details: "Not Available for now, Check back later!"
+//   },
+// {
+//     id: 1,
+//     slug:"free-guide",
+//     title: "FREE Guide from Zero to Hero in 10 days",
+//     subtitle: "The beginner ultimate pack",
+//     image: "/images/audience/digital-images/image1.png",
+//     btnText: "Download",
+//     action: "DOWNLOAD",
+//     details: "Not Available for now, Check back later!"
+//   },
+//   {
+//     id: 2,
+//     slug:"my-tools",
+//     title: "All about My Tools!",
+//     subtitle: "A guide to discovering everything to know...",
+//     image: "/images/audience/digital-images/image2.png",
+//     price: 2300,
+//     btnText: "Buy Now",
+//     action: "BUY",
+//     details: "Not Available for now, Check back later!"
+//   },
+//   {
+//     id: 3,
+//     slug: "get-tickets",
+//     title: "Get tickets 20% off for my upcoming Webinar",
+//     image: "/images/audience/digital-images/image3.png",
+//     price: 500000,
+//     btnText: "Get my Ticket!",
+//     action: "TICKET",
+//     details: "Not Available for now, Check back later!"
+//   },
+//   {
+//     id: 4,
+//     slug: "weekly-magazines-sign-up",
+//     title: "Sign up for my weekly magazine FREE!",
+//     subtitle: "Join 2.3M subscribers NOW",
+//     image: "/images/audience/digital-images/image4.png",
+//     price: 200000,
+//     btnText: "Sign Up Here!",
+//     action: "SIGNUP", 
+//     // based on the Figma, i think others may exclude this
+//     //  for the product details page
+//     details: "Weekly magazine sign up, Get it FREE!" 
+//   },
+//   {
+//     id: 5,
+//     slug: "my-new-template",
+//     title: "My New Template: tools to organize",
+//     image: "/images/audience/digital-images/image5.png",
+//     price: 3000000,
+//     btnText: "Get Mine",
+//     // action: "GET_MINE"
+//     action: "GET_NEW_TEMPLATE",
+//     details: "Not Available for now, Check back later!"
+//   }
+// ]
 
 // export const gadgetsAndThingsProducts = [
 //   {

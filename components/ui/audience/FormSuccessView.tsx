@@ -5,7 +5,8 @@ interface FormSuccessViewProps {
     activeProduct?: {
     btnText: string;
     action: string;
-  } | undefined;
+  // } | undefined;
+    }
 
 }
 

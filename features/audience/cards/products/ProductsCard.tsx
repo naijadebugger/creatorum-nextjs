@@ -30,7 +30,7 @@ function ProductsCard({ slug, title, images, price }: GadgetsAndThingsProductsAl
       <div className='bg-gray-100 h-24 rounded-md mb-2 flex items-center justify-center'>
         {/* <img src={images[0]} alt={title} className='w-full h-full object-cover' />  */}
         <Image
-          src={Array.isArray(images) ? images[0] : images} 
+          src={Array.isArray(images) ? images[0].trim() : images} 
           alt={title} 
           className="w-full h-full object-cover" 
           width={100}

@@ -1,7 +1,9 @@
 import React from 'react'
 // import { Link } from 'react-router-dom'
 import Link from 'next/link';
-import { type GadgetsAndThingsDigitalAlias } from '../../../../types/audience-types/index';
+// import { type GadgetsAndThingsDigitalAlias } from '../../../../types/audience-types/index';
+import { GadgetsAndThingsDigitalAlias } from "@/types/audience-types/index"
+import Image from 'next/image';
 
 // interface DigitalCardProps {
 //   slug: string;
@@ -46,10 +48,14 @@ function DigitalCard({ slug, title, subtitle, image, price, btnText, action }: G
     <div className="flex items-center gap-x-4 shadow-sm rounded-3xl p-3 overflow-hidden"> 
       {/* use w-1/3 or a smaller fixed width like w-32 so it doesn't hog the screen */}
       {image && (
-        <img 
-          src={image} 
+        // <img 
+        <Image 
+        src={image.trim()} 
           alt={title} 
-          className='w-32 h-32 object-cover rounded-2xl flex-shrink-0' 
+            className='w-32 h-32 object-cover rounded-2xl flex-shrink-0' 
+            width={32}
+            height={32}
+          
         />
         
       )}

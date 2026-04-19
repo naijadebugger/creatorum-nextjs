@@ -1,57 +1,47 @@
-'use client'
+import AudienceView from './AudienceView';
+import { supabase } from '@/lib/supabaseClient'; // Adjust based on your setup
+import { GadgetsAndThingsDigitalAlias, GadgetsAndThingsProductsAlias, GadgetsAndThingsExternalLinksAlias, GadgetsAndThingsFundItAlias } from '@/types/audience-types';
 
-import React from 'react'
-import { useState, useEffect } from 'react'
-import DigitalTab from '../../features/audience/tabs/DigitalTab'
-import LinksTab from '../../features/audience/tabs/LinksTab'
-import FundItTab from '../../features/audience/tabs/FundItTab'
-import ProductsTab from '../../features/audience/tabs/ProductsTab'
-// import { useAudienceTab } from '../../context/audience-view-context/AudienceViewTabContext'
-import Header from '../../components/ui/AppHeader'
-import ProfileSection from '../../components/ui/ProfileSection'
-import TabLinks from '../../features/audience/layout/TabLinks'
-import SearchBar from '../../components/ui/audience/SearchBar'
-import ShareModal from '../../components/modals/ShareModal'
-import UserProfileCard from '../../components/ui/UserProfileCard'
-import { useTabStore } from '../../store/audience/useTabStore'
-// import { gadgetsAndThingsProducts } from '../../data/audience/gadgets-and-things'
+export const revalidate = 60; //tells Next.js to cache the page but check for updates every 60 seconds
 
-function AudienceView() {
-    // const { activeTab,setActiveTab } = useAudienceTab();
-    const activeAudienceTab = useTabStore((state) => state.activeAudienceTab);
+export default async function Page() {
+    // fetch data here on the server
+    const { data: physicalProducts }  = await supabase
+    // .from('physical_products').select('*') as GadgetsAndThingsProductsAlias[] | null;
+    .from('physical_products').select('*')
+    .returns<GadgetsAndThingsProductsAlias[]>();
 
-    const renderTab = () => {
-        switch (activeAudienceTab) {
-            case "links": 
-                return <LinksTab />
+    // const { data: digital } = await supabase.from('digital_products').select('*');
+    // const { data: externalLinks } = await supabase.from('external_links').select('*');
+    
+    const { data: digitalProducts } = await supabase
+    .from('digital_products')
+    .select('*')
+    .returns<GadgetsAndThingsDigitalAlias[]>();
 
-            case "fundIt":
-                return <FundItTab />
+    const { data: externalLinks } = await supabase
+    .from('external_links')
+    .select('*')
+    .returns<GadgetsAndThingsExternalLinksAlias[]>();
 
-            case "products":
-                return <ProductsTab />
-
-            case "digital":
-                return <DigitalTab/>
-            default: 
-
-            return <h1>TabNotFound</h1>
-        }
-    }
-
+    const { data: fundItProjects } = await supabase
+    .from('fund_it_projects')
+    .select('*')
+    .returns<GadgetsAndThingsFundItAlias[]>();
+        
 
     return (
-        <div className=''>
-            {/* <ProfileSection /> */}
-            {/* <UserProfileCard /> */}
-            {/* tab links */} <TabLinks />
-            {/* search Digitals header */} <SearchBar />
+        // <AudienceView 
+        //     // initialPhysicalProducts={physicalProducts} 
+        //     initialPhysicalProducts={physicalProducts || []}
+        //     // initialDigital={digital} 
+        // />
 
-      
-            {renderTab()}
-        </div>
-        // </>
-    )
+        <AudienceView 
+            initialPhysicalProducts={physicalProducts || []}
+            initialDigitalProducts={digitalProducts || []}
+            initialFundItProjects={[]}
+            initialExternalLinks={externalLinks || []}
+        />
+    );
 }
-
-export default AudienceView

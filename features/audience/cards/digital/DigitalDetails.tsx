@@ -3,13 +3,13 @@
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ProductService } from "../../services/productService";
-import { gadgetsAndThingsDigital } from '@/features/audience/data/gadgets-and-things';
+// import { gadgetsAndThingsDigital } from '@/features/audience/data/gadgets-and-things';
 import { type GadgetsAndThingsDigitalAlias } from '@/types/audience-types';
 import Form from '@/components/ui/audience/Form';
 import Image from 'next/image';
 
 function DigitalDetails() {
-
+    
     let params = useParams();
     const slug = params?.slug as string;
 
@@ -22,12 +22,12 @@ function DigitalDetails() {
     // Fetch "More from this creator" via Service
     const { data: allProducts } = useQuery({
         queryKey: ['all-products'],
-        queryFn: () => ProductService.getAllProducts(),
+        queryFn: () => ProductService.getAllDigitalProducts(),
     });
 
 
-    if (isLoading) return <div className="p-4 animate-pulse">Loading Product...</div>;
-    if (error || !product) return <div className="p-4">Product not found.</div>;
+    // if (isLoading) return <div className="p-4 animate-pulse">Loading Product...</div>;
+    // if (error || !product) return <div className="p-4">Product not found.</div>;
 
     // let productDetails = (gadgetsAndThingsDigital as GadgetsAndThingsDigitalAlias[]).find(item => item.slug === slug);
     // console.log("DigitalDetails", productDetails)
@@ -38,8 +38,8 @@ function DigitalDetails() {
 
             {/* <img src={productDetails?.image} alt=""  className='size-full'/> */}
             <Image 
-                src={product.image}
-                alt={product.title}
+                src={product?.image as string}
+                alt={product?.title as string}
                 // width={'full'}
                 // fill
                 // width={200}
@@ -63,7 +63,8 @@ function DigitalDetails() {
              {/* Recommendations Section */}
             <div>
                 <p className='font-bold'>More From This Creator</p>
-                {gadgetsAndThingsDigital.filter(item => item.slug !== slug).slice(0,3).map(d =>
+                <p>Hello World</p>
+                {allProducts?.filter(item => item.slug !== slug).slice(0,3).map(d =>
                     <div key={d.slug} className='my-3'>
                         {/* <img src={d.image} alt={d.title} /> */}
                         <Image 

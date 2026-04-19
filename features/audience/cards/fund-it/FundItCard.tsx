@@ -17,10 +17,13 @@
         return (
           <div className="flex items-center gap-x-4 shadow-sm rounded-3xl p-3 bg-white border border-gray-100 overflow-hidden">
             {image && (
-              <img 
-                src={image} 
+      
+              <Image 
+                src={image.trim()}               
                 alt={title} 
-                className='w-28 h-28 object-cover rounded-2xl shrink-0' 
+                className='object-cover rounded-2xl shrink-0' 
+                width={28}
+                height={28}
               />
             )}
             <div className='flex-1 flex flex-col gap-y-2'>
@@ -42,7 +45,14 @@
     return (
       <div className="bg-white flex flex-col p-2 rounded-2xl border border-gray-100 shadow-sm h-full">
         <div className='bg-gray-50 h-32 rounded-xl mb-2 overflow-hidden'>
-          <img src={image} alt={title} className='w-full h-full object-cover' />
+          {/* <img src={image} alt={title} className='w-full h-full object-cover' /> */}
+          <Image 
+            src={image.trim()}
+            alt={title}
+            className='w-full h-full object-cover'
+            width={100}
+            height={100}
+          />
         </div>
         <div className="flex flex-col flex-1 justify-between gap-y-2 p-1">
           <div>

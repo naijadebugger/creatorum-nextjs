@@ -8,7 +8,7 @@ import { type GadgetsAndThingsProductsAlias } from '../../../types/audience-type
 import ProductsCard from '../cards/products/ProductsCard'
 
 interface ProductsTabProps {
-  activeTab: string;
+  initialPhysicalProductsData: GadgetsAndThingsProductsAlias[];
 }
 
 //   function ProductsTab() {
@@ -66,23 +66,39 @@ interface ProductsTabProps {
 
 //   export default ProductsTab
 
-
-function ProductsTab() {
+function ProductsTab({ initialPhysicalProductsData } : ProductsTabProps) {
   //fetch from supabase instead of static data
   const { data: physicalProducts, isLoading, error } = useQuery({
     queryKey: ['physical-products'],
     queryFn: ProductService.getAllPhysicalProducts,
+    initialData: initialPhysicalProductsData, 
   });
 
   // prevent UI from jumping when loading state
+  // if (isLoading) {
+  //   return <div className="grid grid-cols-2 gap-3 px-4 animate-pulse">
+  //     {[...Array(4)].map((_, i) => (
+  //       <div key={i} className="h-40 bg-gray-200 rounded-lg"></div>
+  //     ))}
+  //   </div>;
+  // }
+
   if (isLoading) {
-    return <div className="grid grid-cols-2 gap-3 px-4 animate-pulse">
-      {[...Array(4)].map((_, i) => (
-        <div key={i} className="h-40 bg-gray-200 rounded-lg"></div>
-      ))}
-    </div>;
+    return (
+      <div className="space-y-4 px-4">
+        <p className="text-center text-sm text-gray-400 animate-pulse">Fetching inventory...</p>
+        <div className="grid grid-cols-2 gap-3">
+          {[...Array(6)].map((_, i) => (
+            <div key={i} className="h-48 w-full bg-gray-100 rounded-2xl animate-pulse" />
+          ))}
+        </div>
+      </div>
+    );
   }
 
+  
+  
+  // if (isLoading) return <div className="p-10 animate-pulse text-center">Loading Products...</div>;
   if (error) return <div className="text-center text-red-500">Failed to load products.</div>;
 
   return (

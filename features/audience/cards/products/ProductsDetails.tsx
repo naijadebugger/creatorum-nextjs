@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useParams } from "next/navigation";
-// import { gadgetsAndThingsProducts } from '@/features/audience/data/gadgets-and-things';
 import { ProductService } from '../../services/productService';
 
 import ShareModal from '@/components/modals/ShareModal';
@@ -35,6 +34,7 @@ function ProductsDetails() {
   const [outfitColor, setOutfitColor] = useState("Space Gray");
   const [isShareModalActive, setIsShareModalActive] = useState<boolean>(false);
 
+  console.log("isLoading", isLoading)
   if (isLoading) return <div className="p-10 animate-pulse text-center">Loading Gadget...</div>;
   if (error || !productDetails) return <div className="p-10 text-center text-red-500">Product not found.</div>;
 
@@ -63,30 +63,6 @@ function ProductsDetails() {
   }
 
 
-
-  // const { cart } = useCart();
-  // const { isAddedToCart, setIsAddedToCart, cart, setCart, cartTotal, setCartTotal,addToCart } = useCart();
-  // const { isAddedToCart, setIsAddedToCart, cart, setCart, cartTotal, setCartTotal, addToCart, removeFromCart} = useCart();
-
-  
-
-  // let isCurrProductAddedToCart = false;
-  // for (let i = 0; i < cart.length; i++) {
-  //   // if(cart[i].productDetails.slug === productDetails!.slug){
-  //   if(productDetails !== undefined && cart[i]?.productDetails.slug === productDetails.slug){ // handles if productDetails is undefined
-  //       // isCurrProductAddedToCart = cart[i]?.productAddedToCart ;
-  //       // if(cart[i]?.productAddedToCart !== undefined){
-  //       //   isCurrProductAddedToCart = cart[i]?.productAddedToCart ;
-  //       // }
-
-  //             // This will always be true or false. No undefined allowed.
-  //     const isCurrProductAddedToCart: boolean = cart.some(
-  //         (item) => item.productDetails?.slug === productDetails?.slug
-  //     );
-  //   }
-  // }
-
-
   const handleIncreaseQtn = () => {
     if(isCurrProductAddedToCart) return;
     setProductTotal((prev) => prev + 1)
@@ -103,20 +79,8 @@ function ProductsDetails() {
     <div className='relative p-4 space-y-1'>
       <div className='space-x-3'>
         <div className=' space-y-6'>
-          {/* <section className='flex y-3'>
-            {productDetails?.images.map(image => 
-          <div key={image} className='flex w-full'>
-              <img 
-                src={image}
-                alt={productDetails?.title}
-                // className='size-full'
-                className='w-full h-60'
-              />
-            </div>
-          )}
-          </section> */}
 
-          {/* 3. DYNAMIC RENDERING FROM SUPABASE DATA */}
+        {/* DYNAMIC RENDERING FROM SUPABASE DATA */}
       <section className='flex y-3'>
         {/* Handle both array and single string images */}
         {Array.isArray(productDetails.images) ? (
@@ -149,50 +113,27 @@ function ProductsDetails() {
           <ShareButton />
         </div>
                         
-{/* frnirnfirfkj */}
-
           <p className='font-bold text-3xl'>{formatPrice(productDetails?.price)}</p>
           <section className='space-y-0.5'>
             <p className='text-[#1F7F5C]'>Description</p>
             <p>{productDetails?.description}</p>
           </section>
 
-        {/* <section className='space-y-0.5'>
-              <p className='text-[#1F7F5C]'>Key Specifications</p>
-              {productDetails?.keySpecifications && (
-                <div className='text-nowrap'>
-                  <p>Processor: {productDetails.keySpecifications.processor}</p>
-                  <p>Display: {productDetails.keySpecifications.display}</p>
-                  <p>Memory: {productDetails.keySpecifications.memory}</p>
-                  <p>Storage: {productDetails.keySpecifications.storage}</p>
-                  <p>Battery: {productDetails.keySpecifications.battery}</p>
-                  <p>Camera: {productDetails.keySpecifications.camera}</p>
-                  <p>Weight: {productDetails.keySpecifications.weight}</p>
-                  <p>Color Options: {
-                    Array.isArray(productDetails.keySpecifications.colorOptions) 
-                      ? productDetails.keySpecifications.colorOptions.join(', ') 
-                      : productDetails.keySpecifications.colorOptions
-                  }
-                </p>
-                </div>
-              )}
-          </section> */}
-
           <section className='space-y-0.5'>
-  <p className='text-[#1F7F5C] font-semibold'>Key Specifications</p>
-  {productDetails?.keySpecifications && (
-    <div className='bg-gray-50 p-3 rounded-xl space-y-1'>
-      {Object.entries(productDetails.keySpecifications).map(([key, value]) => (
-        <p key={key} className="text-sm">
-          <span className="capitalize font-medium">{key}:</span> {
-            Array.isArray(value) ? value.join(', ') : String(value)
-          }
-        </p>
-      ))}
-    </div>
-  )}
-</section>
-          
+            <p className='text-[#1F7F5C] font-semibold'>Key Specifications</p>
+            {productDetails?.keySpecifications && (
+              <div className='bg-gray-50 p-3 rounded-xl space-y-1'>
+                {Object.entries(productDetails.keySpecifications).map(([key, value]) => (
+                  <p key={key} className="text-sm">
+                    <span className="capitalize font-medium">{key}:</span> {
+                      Array.isArray(value) ? value.join(', ') : String(value)
+                    }
+                  </p>
+                ))}
+              </div>
+            )}
+          </section>
+                    
           <section className='space-y-0.5'>
             <p className='text-[#1F7F5C]'>Safety Tips</p>
             <p>{productDetails?.safetyTips}</p>
@@ -218,24 +159,12 @@ function ProductsDetails() {
         {/* <button className='bg-green-500  px-10 py-2 rounded-full cursor-pointer'>Buy Now</button> */}
         <button className={cardBtnStyling}>Buy Now</button>
           </section>
-      
-      {/* <ShareModal
-        // isOpen={isShareModalActive} 
-        // onClose={() => setIsShareModalActive(false)} 
-        productImage={productDetails?.images[0] || ''}
-        productTitle={productDetails?.title || ''}
-        // productSubtitle={`${productDetails?.}  ${productDetails?.price}`}
-        // url={productDetails.url || ''}
-        url={typeof window !== 'undefined' ? window.location.href : ''}
-        
-      /> */}
-
-
-            <ShareModal
-        productImage={Array.isArray(productDetails?.images) ? productDetails.images[0] : (productDetails?.images || '')}
-        productTitle={productDetails?.title || ''}
-        url={typeof window !== 'undefined' ? window.location.href : ''}
-      />
+    
+          <ShareModal
+            productImage={Array.isArray(productDetails?.images) ? productDetails.images[0] : (productDetails?.images || '')}
+            productTitle={productDetails?.title || ''}
+            url={typeof window !== 'undefined' ? window.location.href : ''}
+        />
 
       </div>
       </div>
