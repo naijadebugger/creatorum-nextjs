@@ -10,10 +10,16 @@ import { useCartStore } from '@/store/audience/useCartStore';
 import ShareButton from '@/components/ui/audience/ShareButton';
 import { useQuery } from "@tanstack/react-query";
 
-function ProductsDetails() {
+// Use TanStack Query with the slug to get the specific product data
+
+interface ProductsDetailsProps {
+  slug: string;
+}
+
+function ProductsDetails({ slug }: ProductsDetailsProps) {
   let params = useParams()  
   // const slug = params.slug;
-  const slug = params?.slug as string; 
+  // const slug = params?.slug as string; 
 
   // fetch from supabase instead of local data 
   const { data: productDetails, isLoading, error } = useQuery({

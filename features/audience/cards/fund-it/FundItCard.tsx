@@ -22,8 +22,8 @@
                 src={image.trim()}               
                 alt={title} 
                 className='object-cover rounded-2xl shrink-0' 
-                width={28}
-                height={28}
+                width={100}
+                height={100}
               />
             )}
             <div className='flex-1 flex flex-col gap-y-2'>

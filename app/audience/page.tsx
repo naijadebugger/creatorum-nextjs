@@ -40,7 +40,7 @@ export default async function Page() {
         <AudienceView 
             initialPhysicalProducts={physicalProducts || []}
             initialDigitalProducts={digitalProducts || []}
-            initialFundItProjects={[]}
+            initialFundItProjects={fundItProjects || []}
             initialExternalLinks={externalLinks || []}
         />
     );

@@ -32,7 +32,8 @@ export const useTabStore = create<TabState & TabActions>((set) => ({
 // })),
 setAudienceTab: (tab) => set((state) => ({ 
     ...state,
-    activeAudienceTab: tab 
+    // activeAudienceTab: tab 
+    activeTab: tab
 })),
   setCreatorProfileTab: (tab) => set({ activeCreatorProfileTab: tab }),
   setCreatorViewTab: (tab) => set({ activeCreatorViewTab: tab }),

@@ -10,16 +10,21 @@ import { useTabStore } from '@/store/audience/useTabStore'
 // import { useAudienceTab } from '../../../context/audience-view-context/AudienceViewTabContext'
 // import { type TabType} from '../../../context/audience-view-context/AudienceViewTabContext'
 
-function TabLinks() {
+interface TabLinksProps {
+    activeTab: string;
+    onTabChange: (tabName: string) => void;
+}
+
+function TabLinks({ activeTab, onTabChange }: TabLinksProps) {
     // const { activeTab, setActiveTab } = useAudienceTab();
 
-    // const activeAudienceTab = useTabStore((state) => state.activeAudienceTab);
+    // const activeTab = useTabStore((state) => state.activeTab);
     // const setAudienceTab = useTabStore((state) => state.setAudienceTab)
 
-    const activeAudienceTab = useTabStore((state) => state.activeAudienceTab);
+    // const activeTab = useTabStore((state) => state.activeTab);
     const setAudienceTab = useTabStore((state) => state.setAudienceTab);
 
-    // const { activeAudienceTab, setAudienceTab } = useTabStore()
+    // const { activeTab, setAudienceTab } = useTabStore()
 
 
     // const handleSwitchTabs = <TabType>(arg: TabType): void => {
@@ -31,10 +36,12 @@ function TabLinks() {
 
     //always returns an array (tuple) of all arguments, you have to tell TypeScript to grab the first one in that list
     // setAudienceTab: (tab) has only one arg, so we grab the type of the first element
-    const handleSwitchTabs = (arg: Parameters<typeof setAudienceTab>[0]): void => { 
+    // const handleSwitchTabs = (arg: Parameters<typeof setAudienceTab>[0]): void => { 
+    const handleSwitchTabs = (arg: Parameters<typeof setAudienceTab>[0]): void => {
         // type TabType = 'digital' | 'products' | 'fundIt' | 'links';
         // setActiveTab(arg)
         setAudienceTab(arg)
+        onTabChange(arg);// Update the URL via the parent's function
     }
 
     const DigitalIcon = () => (
@@ -86,12 +93,12 @@ function TabLinks() {
             <div
                 key={tabLink.title} 
                 // onClick={() => handleSwitchTabs(tabLink.id as TabType)}
-                // onClick={() => handleSwitchTabs(tabLink.id as activeAudienceTab)}
+                // onClick={() => handleSwitchTabs(tabLink.id as activeTab)}
                 onClick={() => handleSwitchTabs(tabLink.id as Parameters<typeof setAudienceTab>[0])}
                 
                 
                 className={`flex items-center justify-center gap-2 cursor-pointer
-                ${tabLink.id === activeAudienceTab 
+                ${tabLink.id === activeTab 
                 ? 'text-[#1F7F5C] relative after:content-[""] after:absolute after:-bottom-2 after:left-0 after:h-1 after:w-full after:rounded-full after:bg-gradient-to-r after:from-[#1F7F5C] after:to-[#4ade80]' 
                 : 'text-gray-600'}
 

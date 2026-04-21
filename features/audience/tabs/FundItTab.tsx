@@ -33,11 +33,22 @@ function FundItTab({ initialFundItProjects }: FundItTabProps) {
   // const regularCards = (gadgetsAndThingsFundIt as GadgetsAndThingsFundItAlias[]).filter(p => !gridSlugs.includes(p.slug));
   const regularCards = projects?.filter(p => !gridSlugs.includes(p.slug)) || [];
     
-  console.log("regularCards", regularCards)
+  // console.log("regularCards", regularCards)
 
 
   if (isLoading) return <div className="p-10 animate-pulse text-center">Loading campaigns...</div>;
   if (error) return <div className="p-10 text-center text-red-500">Failed to load projects.</div>;
+
+  if (!initialFundItProjects || initialFundItProjects.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center p-20 border-2 border-dashed border-gray-200 rounded-xl">
+        <p className="text-gray-500 mb-4">No projects yet. Start your first campaign!</p>
+        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg">Create Project</button>
+      </div>
+    );
+  }
+
+  
 
   return (
   // <div className='min-h-screen p-4 space-y-6 bg-[#F9FBFA]'>
