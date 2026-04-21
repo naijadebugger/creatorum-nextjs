@@ -13,7 +13,6 @@ import { GadgetsAndThingsFundItAlias } from '@/types/audience-types/fundIt.types
 import { GadgetsAndThingsExternalLinksAlias } from '@/types/audience-types'
 import { useSearchParams, useRouter, usePathname } from 'next/navigation'
 
-//git commit -m implement URL-based navigation for Audience Page
 interface AudienceViewProps {
     initialPhysicalProducts: GadgetsAndThingsProductsAlias[];
     initialDigitalProducts: GadgetsAndThingsDigitalAlias[];
@@ -32,43 +31,29 @@ export default function AudienceView({ initialPhysicalProducts, ...props }: Audi
 
     console.log("searchParams", searchParams)
 
-    // Get the tab from the URL, or default to "digital"
     const activeTab = searchParams.get('tab') || 'digital';
 
     const handleTabChange = (tabName: string) => {
-        // create a new URL search string
         const params = new URLSearchParams(searchParams);
         params.set('tab', tabName);
-        router.push(`${pathname}?${params.toString()}`, { scroll: false }); // update the URL without a full page reload
+        router.push(`${pathname}?${params.toString()}`, { scroll: false }); 
     };
 
     const renderTab = () => {
         
         switch (activeTab) {
-            // Use 'activeTab' from the URL instead of the local Zustand state
             case "links": return <LinksTab />
-
-            // case "fundIt": return <FundItTab initialFundItProjects={initialFundItProjects}/>
             case "fundIt": return <FundItTab initialFundItProjects={props.initialFundItProjects}/>;
-                // return <FundItTab />
-
-            // case "products": return <ProductsTab initialPhysicalProductsData={initialPhysicalProducts} />
             case "products": return <ProductsTab initialPhysicalProductsData={initialPhysicalProducts} />;
-
-
-            // case "digital": return <DigitalTab initialDigitalData={initialDigitalProducts} />
             case "digital": return <DigitalTab initialDigitalData={props.initialDigitalProducts} />;
 
-            default: 
-
-            return <h1>TabNotFound</h1>
+            default: return <h1>TabNotFound</h1>
         }
     }
 
 
     return (
         <div className=''>
-            {/* <TabLinks /> */}
             <TabLinks activeTab={activeTab} onTabChange={handleTabChange} />
             <SearchBar />
 

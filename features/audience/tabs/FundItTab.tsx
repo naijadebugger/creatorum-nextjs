@@ -68,7 +68,6 @@ function FundItTab({ initialFundItProjects }: FundItTabProps) {
   // </div>
 
   <div className='min-h-screen p-4 space-y-6 bg-[#F9FBFA]'>
-      {/* Top Section: Large Horizontal cards */}
       <div className="space-y-4">
         {regularCards.map(card => (
           <FundItCard 
@@ -80,7 +79,6 @@ function FundItTab({ initialFundItProjects }: FundItTabProps) {
         ))}
       </div>
 
-      {/* Bottom Section: 2-column grid */}
       <div className="grid grid-cols-2 gap-4">
         {gridCards.map(card => (
           <FundItCard 

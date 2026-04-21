@@ -1,6 +1,7 @@
 import AudienceView from './AudienceView';
 import { supabase } from '@/lib/supabaseClient'; // Adjust based on your setup
 import { GadgetsAndThingsDigitalAlias, GadgetsAndThingsProductsAlias, GadgetsAndThingsExternalLinksAlias, GadgetsAndThingsFundItAlias } from '@/types/audience-types';
+import { Suspense } from 'react';
 
 export const revalidate = 60; //tells Next.js to cache the page but check for updates every 60 seconds
 
@@ -36,12 +37,13 @@ export default async function Page() {
         //     initialPhysicalProducts={physicalProducts || []}
         //     // initialDigital={digital} 
         // />
-
-        <AudienceView 
-            initialPhysicalProducts={physicalProducts || []}
-            initialDigitalProducts={digitalProducts || []}
-            initialFundItProjects={fundItProjects || []}
-            initialExternalLinks={externalLinks || []}
-        />
+        <Suspense fallback={<div className="p-10 text-center">Loading Storefront...</div>}>
+            <AudienceView 
+                initialPhysicalProducts={physicalProducts || []}
+                initialDigitalProducts={digitalProducts || []}
+                initialFundItProjects={fundItProjects || []}
+                initialExternalLinks={externalLinks || []}
+                />
+        </Suspense>
     );
 }
